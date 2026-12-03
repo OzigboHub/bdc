@@ -7,6 +7,11 @@ export interface ServiceItem {
   description?: string;
 }
 
+export interface ServiceImage {
+  src: string;
+  alt: string;
+}
+
 export interface ServicePillar {
   id:
     | "hospital-bedside-care"
@@ -21,6 +26,7 @@ export interface ServicePillar {
   inquiryTarget: "care" | "training";
   preselectService?: CareServiceOption;
   icon: ServiceIconName;
+  image: ServiceImage;
   items: readonly ServiceItem[];
 }
 
@@ -50,6 +56,10 @@ export const servicePillars: readonly ServicePillar[] = [
     inquiryTarget: "care",
     preselectService: "Hospital Bedside Care",
     icon: "hospital",
+    image: {
+      src: "/images/service-hospital-bedside.jpg",
+      alt: "BDC caregiver reviewing shift notes beside a recovering hospital patient in Nigeria",
+    },
     items: [
       { title: "Continuous Patient Monitoring" },
       { title: "Feeding Assistance & Meal Support" },
@@ -71,6 +81,10 @@ export const servicePillars: readonly ServicePillar[] = [
     inquiryTarget: "care",
     preselectService: "Home Care",
     icon: "home",
+    image: {
+      src: "/images/service-home-care.jpg",
+      alt: "BDC caregiver supporting post-hospitalization recovery and medication reminders at home",
+    },
     items: [
       { title: "Daily Living Support (ADLs)" },
       { title: "Personal Hygiene & Grooming Care" },
@@ -89,6 +103,10 @@ export const servicePillars: readonly ServicePillar[] = [
     inquiryTarget: "care",
     preselectService: "Elder Care",
     icon: "elder",
+    image: {
+      src: "/images/service-elder-care.jpg",
+      alt: "BDC caregiver providing gentle mobility and fall-prevention support to an elderly woman",
+    },
     items: [
       { title: "Specialized Dementia & Memory Support" },
       { title: "Safe Mobility & Fall-Prevention Support" },
@@ -106,6 +124,10 @@ export const servicePillars: readonly ServicePillar[] = [
     ctaLabel: "Inquire About Caregiver Training",
     inquiryTarget: "training",
     icon: "training",
+    image: {
+      src: "/images/service-caregiver-training.jpg",
+      alt: "Senior clinical instructor demonstrating bedside care skills to BDC caregiver trainees",
+    },
     items: [
       {
         title: "Practical Clinical & Bedside Training",

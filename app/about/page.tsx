@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
   aboutStory,
@@ -45,6 +46,15 @@ export default function AboutPage() {
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900">
               Raising the Standard of Bedside &amp; Home Care Across Nigeria
             </h2>
+            <div className="relative mt-6 aspect-[16/10] w-full overflow-hidden rounded-2xl border border-navy-900/10 bg-navy-900/5 shadow-sm">
+              <Image
+                src="/images/diaspora-connection.jpg"
+                alt="Elderly loved one smiling on a family video call alongside a BDC caregiver in Nigeria"
+                fill
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div className="space-y-5 text-base leading-relaxed text-navy-900/80 lg:col-span-7">
@@ -57,18 +67,31 @@ export default function AboutPage() {
 
       <section className="border-y border-navy-900/10 bg-surface-cream py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-              Training &amp; Workforce Model
-            </p>
-            <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900 sm:text-4xl">
-              How We Train &amp; Work With Our Caregivers
-            </h2>
-            <p className="mt-3 text-base text-navy-900/75">
-              Our dual commitment shares practical healthcare knowledge, delivers
-              dependable local care side by side, and builds skills recognized
-              beyond borders.
-            </p>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                Training &amp; Workforce Model
+              </p>
+              <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900 sm:text-4xl">
+                How We Train &amp; Work With Our Caregivers
+              </h2>
+              <p className="mt-3 text-base text-navy-900/75">
+                Our dual commitment shares practical healthcare knowledge,
+                delivers dependable local care side by side, and builds skills
+                recognized beyond borders.
+              </p>
+            </div>
+            <div className="lg:col-span-6">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-navy-900/10 bg-navy-900/5 shadow-sm">
+                <Image
+                  src="/images/service-caregiver-training.jpg"
+                  alt="Senior BDC clinical instructor guiding caregiver trainees in hands-on bedside skills"
+                  fill
+                  sizes="(min-width: 1024px) 46vw, 100vw"
+                  className="object-cover"
+                />
+              </div>
+            </div>
           </div>
 
           <div className="mt-10 grid gap-6 md:grid-cols-3">

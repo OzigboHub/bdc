@@ -57,6 +57,10 @@ describe("servicePillars & trustPillars", () => {
         item.title.includes("Internationally Portable Healthcare Skills"),
       ),
     );
+    for (const pillar of servicePillars) {
+      assert.ok(pillar.image.src.startsWith("/images/"));
+      assert.ok(pillar.image.alt.trim().length > 10);
+    }
   });
 
   it("defines all five 'Why Choose BDC' trust pillars", () => {

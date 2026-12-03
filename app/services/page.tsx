@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { servicePillars } from "@/data/services";
 import { siteConfig } from "@/data/siteConfig";
@@ -118,6 +119,15 @@ export default function ServicesPage() {
                 </div>
 
                 <div className="lg:col-span-7">
+                  <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-navy-900/10 bg-navy-900/5">
+                    <Image
+                      src={pillar.image.src}
+                      alt={pillar.image.alt}
+                      fill
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="rounded-2xl border border-navy-900/10 bg-surface-white p-6">
                     <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                       What Is Included

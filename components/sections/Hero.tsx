@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { siteConfig } from "@/data/siteConfig";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/contactLinks";
@@ -69,37 +70,54 @@ export function Hero() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-gold-500/25 bg-navy-800/90 p-6 shadow-xl sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-500">
-                Built for Diaspora &amp; Local Families
-              </p>
-              <h2 className="mt-2 font-serif text-xl font-semibold text-white">
-                {siteConfig.footerTagline}
-              </h2>
-              <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-white/75">Care Desk Availability</dt>
-                  <dd className="font-semibold text-white">24/7 Dispatch</dd>
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-white/75">Family Communication</dt>
-                  <dd className="font-semibold text-white">
-                    Timely Shift Reports
-                  </dd>
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-white/75">International Dialing</dt>
-                  <dd className="font-semibold text-gold-500">
-                    {siteConfig.phoneE164}
-                  </dd>
-                </div>
-                <div className="flex items-start justify-between gap-4">
-                  <dt className="text-white/75">Caregiver Academy</dt>
-                  <dd className="font-semibold text-white">
-                    Local &amp; Global Readiness
-                  </dd>
-                </div>
-              </dl>
+            <div className="overflow-hidden rounded-2xl border border-gold-500/25 bg-navy-800/90 shadow-xl">
+              <div className="relative aspect-[3/2] w-full">
+                <Image
+                  src="/images/hero-care.jpg"
+                  alt="BDC caregiver providing empathetic bedside support to an elderly loved one in Nigeria"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-navy-800/80 via-transparent to-transparent"
+                />
+              </div>
+
+              <div className="p-6 sm:p-7">
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-500">
+                  Built for Diaspora &amp; Local Families
+                </p>
+                <h2 className="mt-2 font-serif text-xl font-semibold text-white">
+                  {siteConfig.footerTagline}
+                </h2>
+                <dl className="mt-6 space-y-4 border-t border-white/10 pt-5 text-sm">
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-white/75">Care Desk Availability</dt>
+                    <dd className="font-semibold text-white">24/7 Dispatch</dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-white/75">Family Communication</dt>
+                    <dd className="font-semibold text-white">
+                      Timely Shift Reports
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-white/75">International Dialing</dt>
+                    <dd className="font-semibold text-gold-500">
+                      {siteConfig.phoneE164}
+                    </dd>
+                  </div>
+                  <div className="flex items-start justify-between gap-4">
+                    <dt className="text-white/75">Caregiver Academy</dt>
+                    <dd className="font-semibold text-white">
+                      Local &amp; Global Readiness
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>

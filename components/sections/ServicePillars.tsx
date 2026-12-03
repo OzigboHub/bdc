@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { servicePillars } from "@/data/services";
 import { ArrowRightIcon, CheckIcon, ServiceIcon } from "@/components/ui/Icons";
@@ -32,44 +33,56 @@ export function ServicePillars() {
           {servicePillars.map((pillar) => (
             <article
               key={pillar.id}
-              className="flex flex-col justify-between rounded-2xl border border-navy-900/10 bg-surface-cream p-6 shadow-sm transition-shadow hover:shadow-md"
+              className="group flex flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-surface-cream shadow-sm transition-shadow hover:shadow-md"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-500">
-                    <ServiceIcon name={pillar.icon} className="h-6 w-6" />
-                  </span>
-                  <span className="rounded-full bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-navy-900">
-                    {pillar.category}
-                  </span>
-                </div>
-
-                <h3 className="mt-5 font-serif text-xl font-semibold text-navy-900">
-                  {pillar.shortTitle}
-                </h3>
-
-                <p className="mt-2.5 text-sm leading-relaxed text-navy-900/75">
-                  {pillar.summary}
-                </p>
-
-                <ul className="mt-4 space-y-2 border-t border-navy-900/10 pt-4 text-xs text-navy-900/85">
-                  {pillar.items.slice(0, 3).map((item) => (
-                    <li key={item.title} className="flex items-start gap-2">
-                      <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-600" />
-                      <span>{item.title}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy-900/10">
+                <Image
+                  src={pillar.image.src}
+                  alt={pillar.image.alt}
+                  fill
+                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
               </div>
 
-              <div className="mt-6 pt-2">
-                <Link
-                  href={`/services#${pillar.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-gold-700"
-                >
-                  <span>View details</span>
-                  <ArrowRightIcon className="h-4 w-4" />
-                </Link>
+              <div className="flex flex-1 flex-col justify-between p-6">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-gold-500">
+                      <ServiceIcon name={pillar.icon} className="h-6 w-6" />
+                    </span>
+                    <span className="rounded-full bg-gold-500/15 px-2.5 py-1 text-xs font-semibold text-navy-900">
+                      {pillar.category}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-5 font-serif text-xl font-semibold text-navy-900">
+                    {pillar.shortTitle}
+                  </h3>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-navy-900/75">
+                    {pillar.summary}
+                  </p>
+
+                  <ul className="mt-4 space-y-2 border-t border-navy-900/10 pt-4 text-xs text-navy-900/85">
+                    {pillar.items.slice(0, 3).map((item) => (
+                      <li key={item.title} className="flex items-start gap-2">
+                        <CheckIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold-600" />
+                        <span>{item.title}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-6 pt-2">
+                  <Link
+                    href={`/services#${pillar.id}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-gold-700"
+                  >
+                    <span>View details</span>
+                    <ArrowRightIcon className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
             </article>
           ))}
