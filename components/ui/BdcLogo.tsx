@@ -6,23 +6,18 @@ interface BdcLogoProps {
 }
 
 export function BdcLogo({ variant = "light", className = "" }: BdcLogoProps) {
-  const wrapperStyles =
-    variant === "dark"
-      ? "inline-flex items-center justify-center rounded-xl bg-white px-2 py-1.5 shadow-sm ring-1 ring-gold-500/40"
-      : "inline-flex items-center justify-center rounded-lg bg-white p-0.5 ring-1 ring-navy-900/10";
-
   const imageStyles =
     variant === "dark"
-      ? "h-10 w-auto object-contain"
-      : "h-9 w-auto object-contain sm:h-10";
+      ? "h-12 w-auto object-contain drop-shadow-[0_0_8px_rgba(255,255,255,0.35)]"
+      : "h-10 w-auto object-contain sm:h-11";
 
   return (
-    <span className={`${wrapperStyles} ${className}`.trim()}>
+    <span className={`inline-flex items-center justify-center ${className}`.trim()}>
       <Image
         src="/images/bdc-logo.png"
         alt="Bulah Diaspora Care Ltd. (BDC) logo"
-        width={1264}
-        height={848}
+        width={1002}
+        height={828}
         priority
         className={imageStyles}
       />
