@@ -18,7 +18,7 @@ export default function HomePage() {
       <WhyChooseUs />
       <DiasporaAndTrainingBanner />
 
-      <section className="border-t border-navy-900/10 bg-surface-cream py-16 sm:py-20">
+      <section className="border-t border-navy-900/10 bg-surface-subtle py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

@@ -4,7 +4,7 @@ import { Reveal } from "@/components/ui/Reveal";
 
 export function WhyChooseUs() {
   return (
-    <section className="border-y border-navy-900/10 bg-surface-subtle py-16 sm:py-20">
+    <section className="border-y border-gold-500/20 bg-surface-cream py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto max-w-2xl text-center">
@@ -21,17 +21,19 @@ export function WhyChooseUs() {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {trustPillars.map((item, index) => (
-            <Reveal key={item.id} delayMs={index * 80} className="flex">
-              <div className="group w-full rounded-2xl border border-navy-900/10 bg-surface-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gold-500/15 text-navy-900 transition-transform duration-300 group-hover:scale-105">
-                  <TrustIcon name={item.icon} className="h-6 w-6 text-gold-600" />
-                </span>
-                <h3 className="mt-4 text-lg font-semibold text-navy-900">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
+            <Reveal key={item.id} delayMs={index * 80}>
+              <div className="group border-t border-gold-500/35 pt-6">
+                <div className="flex items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-white text-gold-600 shadow-xs ring-1 ring-gold-500/25 transition-transform duration-300 group-hover:scale-105">
+                    <TrustIcon name={item.icon} className="h-5 w-5" />
+                  </span>
+                  <h3 className="text-lg font-semibold text-navy-900">
+                    {item.title}
+                  </h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-navy-900/75">
                   {item.description}
                 </p>
               </div>

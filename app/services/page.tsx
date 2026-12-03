@@ -25,29 +25,29 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="bg-surface-white">
-      <section className="bg-navy-900 py-16 text-white sm:py-20">
+      <section className="border-b border-gold-500/25 bg-surface-cream py-14 text-navy-900 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-wider text-gold-500">
+          <p className="animate-fade-up text-xs font-semibold uppercase tracking-wider text-gold-700">
             {siteConfig.brandName}
           </p>
           <h1 className="animate-fade-up animate-delay-100 mt-3 max-w-3xl font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
             Care Services &amp; Professional Caregiver Training
           </h1>
-          <p className="animate-fade-up animate-delay-200 mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Select any of our four core pillars to inquire directly on WhatsApp
-            or Email—with your chosen service pre-filled for our 24/7
-            coordination desk.
+          <p className="animate-fade-up animate-delay-200 mt-4 max-w-2xl text-base leading-relaxed text-navy-900/75 sm:text-lg">
+            Select any of our four core pillars to open its dedicated page or
+            inquire directly on WhatsApp or Email for our 24/7 coordination
+            desk.
           </p>
 
           <div className="animate-fade-up animate-delay-300 mt-8 flex flex-wrap gap-2.5">
             {servicePillars.map((pillar) => (
-              <a
+              <Link
                 key={pillar.id}
-                href={`#${pillar.id}`}
-                className="rounded-full border border-gold-500/40 bg-navy-800/80 px-4 py-2 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-500 hover:text-gold-500 sm:text-sm"
+                href={`/services/${pillar.id}`}
+                className="rounded-full border border-gold-500/45 bg-surface-white px-4 py-2 text-xs font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-600 hover:text-gold-700 sm:text-sm"
               >
                 {pillar.shortTitle}
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -108,13 +108,20 @@ export default function ServicesPage() {
                       </a>
                     </div>
 
-                    <div className="mt-4">
+                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                       <Link
-                        href={contactHref}
+                        href={`/services/${pillar.id}`}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
                       >
-                        <span>Use Smart Inquiry Builder</span>
+                        <span>View Dedicated Page</span>
                         <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </Link>
+                      <Link
+                        href={contactHref}
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-900/75 hover:text-navy-900"
+                      >
+                        <span>Smart Inquiry Builder</span>
+                        <ArrowRightIcon className="h-4 w-4" />
                       </Link>
                     </div>
                   </div>

@@ -1,6 +1,10 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { servicePillars, trustPillars } from "@/data/services";
+import {
+  getServicePillarById,
+  servicePillars,
+  trustPillars,
+} from "@/data/services";
 import {
   reviews,
   reviewCategoryLabels,
@@ -60,7 +64,11 @@ describe("servicePillars & trustPillars", () => {
     for (const pillar of servicePillars) {
       assert.ok(pillar.image.src.startsWith("/images/"));
       assert.ok(pillar.image.alt.trim().length > 10);
+      assert.ok(pillar.teaser.trim().length > 10);
+      assert.ok(pillar.exploreLabel.trim().length > 5);
+      assert.equal(getServicePillarById(pillar.id)?.id, pillar.id);
     }
+    assert.equal(getServicePillarById("unknown-service"), undefined);
   });
 
   it("defines all five 'Why Choose BDC' trust pillars", () => {

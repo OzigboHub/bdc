@@ -21,6 +21,8 @@ export interface ServicePillar {
   title: string;
   shortTitle: string;
   category: "Patient Care" | "Training & Workforce";
+  teaser: string;
+  exploreLabel: string;
   summary: string;
   ctaLabel: string;
   inquiryTarget: "care" | "training";
@@ -50,6 +52,9 @@ export const servicePillars: readonly ServicePillar[] = [
     title: "Hospital Admission Bedside Care",
     shortTitle: "Hospital Bedside Care",
     category: "Patient Care",
+    teaser:
+      "24/7 bedside monitoring, feeding, hygiene, and shift updates for hospitalized loved ones.",
+    exploreLabel: "Explore Hospital Care",
     summary:
       "Dedicated 24/7 bedside presence in hospitals across Nigeria so your loved one is never unattended and families abroad receive structured shift updates.",
     ctaLabel: "Request Hospital Bedside Care",
@@ -75,6 +80,9 @@ export const servicePillars: readonly ServicePillar[] = [
     title: "Home Care Services",
     shortTitle: "Home Care Services",
     category: "Patient Care",
+    teaser:
+      "Daily living support, medication reminders, and post-hospital recovery at home.",
+    exploreLabel: "Explore Home Care",
     summary:
       "Compassionate in-home support tailored for post-hospitalization recovery and everyday comfort in a familiar family environment.",
     ctaLabel: "Request Home Care",
@@ -97,6 +105,9 @@ export const servicePillars: readonly ServicePillar[] = [
     title: "Elder Care Services",
     shortTitle: "Elder Care Services",
     category: "Patient Care",
+    teaser:
+      "Dignified dementia care, fall prevention, companionship, and family respite.",
+    exploreLabel: "Explore Elder Care",
     summary:
       "Respectful, safety-first elder care designed to preserve dignity, cognitive engagement, and relief for family members near and far.",
     ctaLabel: "Request Elder Care",
@@ -119,6 +130,9 @@ export const servicePillars: readonly ServicePillar[] = [
     title: "Professional Caregiver Training & Global Pathways",
     shortTitle: "Caregiver Training & Global Readiness",
     category: "Training & Workforce",
+    teaser:
+      "Hands-on clinical training to work with BDC or build portable skills abroad.",
+    exploreLabel: "Explore Caregiver Training",
     summary:
       "Hands-on clinical and bedside training that prepares aspiring caregivers to deliver high-trust care with BDC in Nigeria and carry globally relevant skills abroad.",
     ctaLabel: "Inquire About Caregiver Training",
@@ -147,6 +161,10 @@ export const servicePillars: readonly ServicePillar[] = [
     ],
   },
 ] as const;
+
+export function getServicePillarById(id: string): ServicePillar | undefined {
+  return servicePillars.find((pillar) => pillar.id === id);
+}
 
 export const trustPillars: readonly TrustPillar[] = [
   {

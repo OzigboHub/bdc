@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Lora, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { Navbar } from "@/components/layout/Navbar";
@@ -51,7 +52,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${lora.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-surface-white text-navy-900">
-        <Navbar />
+        <Suspense
+          fallback={
+            <div className="h-[72px] border-b border-navy-900/10 bg-surface-white" />
+          }
+        >
+          <Navbar />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
         <FloatingWhatsApp />
