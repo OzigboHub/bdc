@@ -2,18 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { servicePillars } from "@/data/services";
-import { siteConfig } from "@/data/siteConfig";
-import {
-  buildServiceMailtoUrl,
-  buildServiceWhatsAppUrl,
-} from "@/lib/contactLinks";
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  MailIcon,
-  ServiceIcon,
-  WhatsAppIcon,
-} from "@/components/ui/Icons";
+import { buildWhatsAppUrl } from "@/lib/contactLinks";
+import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -25,150 +15,101 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <div className="bg-surface-white">
-      <section className="border-b border-gold-500/25 bg-surface-cream py-14 text-navy-900 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-gold-500/20 bg-gradient-to-b from-surface-cream via-surface-white to-surface-white py-8 sm:py-14">
+        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
           <p className="animate-fade-up text-xs font-semibold uppercase tracking-wider text-gold-700">
-            {siteConfig.brandName}
+            Our Services
           </p>
-          <h1 className="animate-fade-up animate-delay-100 mt-3 max-w-3xl font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-            Care Services &amp; Professional Caregiver Training
+          <h1 className="animate-fade-up animate-delay-100 mt-3 font-serif text-3xl font-semibold leading-tight tracking-tight text-navy-900 sm:text-5xl">
+            Care &amp; Training Services
           </h1>
-          <p className="animate-fade-up animate-delay-200 mt-4 max-w-2xl text-base leading-relaxed text-navy-900/75 sm:text-lg">
-            Select any of our four core pillars to open its dedicated page or
-            inquire directly on WhatsApp or Email for our 24/7 coordination
-            desk.
+          <p className="animate-fade-up animate-delay-200 mx-auto mt-3 hidden max-w-xl text-base text-navy-900/75 sm:block sm:text-lg">
+            Select a service to see what is included and book 24/7.
           </p>
+        </div>
+      </section>
 
-          <div className="animate-fade-up animate-delay-300 mt-8 flex flex-wrap gap-2.5">
-            {servicePillars.map((pillar) => (
-              <Link
-                key={pillar.id}
-                href={`/services/${pillar.id}`}
-                className="rounded-full border border-gold-500/45 bg-surface-white px-4 py-2 text-xs font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-600 hover:text-gold-700 sm:text-sm"
-              >
-                {pillar.shortTitle}
-              </Link>
+      <section className="bg-surface-white py-10 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid gap-5 sm:grid-cols-2">
+            {servicePillars.map((pillar, index) => (
+              <Reveal key={pillar.id} delayMs={index * 70} className="flex">
+                <Link
+                  id={pillar.id}
+                  href={`/services/${pillar.id}`}
+                  className="group flex w-full scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-navy-900/10 bg-surface-white shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-gold-500/55 hover:shadow-md"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-surface-cream">
+                    <Image
+                      src={pillar.image.src}
+                      alt={pillar.image.alt}
+                      fill
+                      sizes="(min-width: 640px) 48vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                        {pillar.category}
+                      </p>
+                      <h2 className="mt-1.5 font-serif text-lg font-semibold text-navy-900 sm:text-xl">
+                        {pillar.shortTitle}
+                      </h2>
+                      <p className="mt-1.5 text-sm text-navy-900/75">
+                        {pillar.teaser}
+                      </p>
+                    </div>
+
+                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 group-hover:text-gold-700">
+                      <span>{pillar.exploreLabel}</span>
+                      <ArrowRightIcon className="h-4 w-4 text-gold-600 transition-transform duration-200 group-hover:translate-x-1" />
+                    </span>
+                  </div>
+                </Link>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl space-y-10 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        {servicePillars.map((pillar, index) => {
-          const contactHref =
-            pillar.inquiryTarget === "training"
-              ? "/contact?tab=training"
-              : `/contact?tab=care&service=${encodeURIComponent(
-                  pillar.preselectService ?? "Hospital Bedside Care",
-                )}`;
+      <section className="border-t border-gold-500/20 bg-surface-cream py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-white p-6 sm:flex-row sm:items-center sm:p-8">
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
+                  Not sure which care plan fits?
+                </h2>
+                <p className="mt-1 text-sm text-navy-900/75 sm:text-base">
+                  Message us on WhatsApp or send a quick inquiry.
+                </p>
+              </div>
 
-          return (
-            <Reveal key={pillar.id} delayMs={index * 60}>
-              <article
-                id={pillar.id}
-                className="group scroll-mt-24 rounded-3xl border border-navy-900/10 bg-surface-cream p-6 shadow-sm transition-shadow duration-300 hover:shadow-md sm:p-10"
-              >
-                <div className="grid gap-8 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-gold-500 transition-transform duration-300 group-hover:scale-105">
-                        <ServiceIcon name={pillar.icon} className="h-6 w-6" />
-                      </span>
-                      <div>
-                        <span className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-                          Pillar 0{index + 1} &bull; {pillar.category}
-                        </span>
-                        <h2 className="font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-                          {pillar.title}
-                        </h2>
-                      </div>
-                    </div>
-
-                    <p className="mt-4 text-sm leading-relaxed text-navy-900/80 sm:text-base">
-                      {pillar.summary}
-                    </p>
-
-                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                      <a
-                        href={buildServiceWhatsAppUrl(pillar.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover"
-                      >
-                        <WhatsAppIcon className="h-4 w-4" />
-                        <span>{pillar.ctaLabel}</span>
-                      </a>
-
-                      <a
-                        href={buildServiceMailtoUrl(pillar.title)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-surface-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-900/40"
-                      >
-                        <MailIcon className="h-4 w-4 text-gold-600" />
-                        <span>Inquire via Email</span>
-                      </a>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-                      <Link
-                        href={`/services/${pillar.id}`}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
-                      >
-                        <span>View Dedicated Page</span>
-                        <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                      </Link>
-                      <Link
-                        href={contactHref}
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-navy-900/75 hover:text-navy-900"
-                      >
-                        <span>Smart Inquiry Builder</span>
-                        <ArrowRightIcon className="h-4 w-4" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  <div className="lg:col-span-7">
-                    <div className="relative mb-5 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-navy-900/10 bg-navy-900/5">
-                      <Image
-                        src={pillar.image.src}
-                        alt={pillar.image.alt}
-                        fill
-                        sizes="(min-width: 1024px) 55vw, 100vw"
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    </div>
-                    <div className="rounded-2xl border border-navy-900/10 bg-surface-white p-6">
-                      <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-                        What Is Included
-                      </h3>
-                      <ul className="mt-4 space-y-3.5">
-                        {pillar.items.map((item) => (
-                          <li
-                            key={item.title}
-                            className="flex items-start gap-3 border-b border-navy-900/5 pb-3 last:border-b-0 last:pb-0"
-                          >
-                            <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-500/20 text-navy-900">
-                              <CheckIcon className="h-3.5 w-3.5 text-gold-600" />
-                            </span>
-                            <div>
-                              <p className="text-sm font-semibold text-navy-900 sm:text-base">
-                                {item.title}
-                              </p>
-                              {item.description && (
-                                <p className="mt-1 text-sm leading-relaxed text-navy-900/75">
-                                  {item.description}
-                                </p>
-                              )}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+              <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+                <a
+                  href={buildWhatsAppUrl(
+                    "Hello BDC, I would like help choosing the right care or training option.",
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                  <span>WhatsApp</span>
+                </a>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-gold-500/55 bg-surface-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-600 hover:bg-surface-cream"
+                >
+                  <span>Quick Inquiry</span>
+                  <ArrowRightIcon className="h-4 w-4 text-gold-600" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </section>
     </div>
   );

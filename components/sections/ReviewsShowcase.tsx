@@ -31,6 +31,11 @@ function getFilterPillClassName(isActive: boolean): string {
 export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<FilterValue>("all");
 
+  const filteredReviews =
+    selectedCategory === "all"
+      ? reviews
+      : reviews.filter((review) => review.category === selectedCategory);
+
   return (
     <div>
       <div
@@ -44,11 +49,10 @@ export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
           onClick={() => setSelectedCategory("all")}
           className={getFilterPillClassName(selectedCategory === "all")}
         >
-          All Categories ({reviews.length})
+          All
         </button>
 
         {CATEGORIES.map((category) => {
-          const count = reviews.filter((r) => r.category === category).length;
           const active = selectedCategory === category;
           return (
             <button
@@ -58,35 +62,15 @@ export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
               onClick={() => setSelectedCategory(category)}
               className={getFilterPillClassName(active)}
             >
-              {reviewCategoryLabels[category]} ({count})
+              {reviewCategoryLabels[category]}
             </button>
           );
         })}
       </div>
 
-      {selectedCategory === "all" ? (
-        <div key={selectedCategory} className="animate-fade-in mt-10 space-y-12">
-          {CATEGORIES.map((category) => {
-            const group = reviews.filter((r) => r.category === category);
-            return (
-              <section key={category}>
-                <h2 className="font-serif text-2xl font-semibold text-navy-900">
-                  {reviewCategoryLabels[category]}
-                </h2>
-                <div className="mt-5">
-                  <TestimonialGrid reviews={group} />
-                </div>
-              </section>
-            );
-          })}
-        </div>
-      ) : (
-        <div key={selectedCategory} className="animate-fade-in mt-10">
-          <TestimonialGrid
-            reviews={reviews.filter((r) => r.category === selectedCategory)}
-          />
-        </div>
-      )}
+      <div key={selectedCategory} className="animate-fade-in mt-8">
+        <TestimonialGrid reviews={filteredReviews} />
+      </div>
     </div>
   );
 }

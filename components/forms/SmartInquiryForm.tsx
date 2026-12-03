@@ -229,17 +229,13 @@ function SmartInquiryFormContent({
   }
 
   return (
-    <div className="rounded-3xl border border-navy-900/10 bg-surface-white p-6 shadow-sm sm:p-10">
-      <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-          Smart Inquiry Builder
-        </p>
-        <h2 className="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-          Send a Structured Request Directly to WhatsApp or Email
+    <div className="rounded-2xl border border-gold-500/30 bg-surface-white p-5 shadow-xs sm:p-8">
+      <div>
+        <h2 className="font-serif text-2xl font-semibold text-navy-900">
+          Quick Inquiry
         </h2>
-        <p className="mt-2 text-sm text-navy-900/75">
-          Choose your pathway below, fill in four quick details, and launch a
-          pre-formatted message straight to our 24/7 coordination desk.
+        <p className="mt-1 text-sm text-navy-900/75">
+          Choose a tab and send via WhatsApp or Email.
         </p>
       </div>
 
@@ -260,7 +256,7 @@ function SmartInquiryFormContent({
           onKeyDown={(e) => handleTabKeyDown(e, "care")}
           className={getTabButtonClassName(activeTab === "care")}
         >
-          Book Care for a Loved One
+          Book Care
         </button>
 
         <button
@@ -275,7 +271,7 @@ function SmartInquiryFormContent({
           onKeyDown={(e) => handleTabKeyDown(e, "training")}
           className={getTabButtonClassName(activeTab === "training")}
         >
-          Apply for Caregiver Training
+          Caregiver Training
         </button>
       </div>
 
@@ -287,7 +283,7 @@ function SmartInquiryFormContent({
           className="animate-fade-in"
         >
           <form
-            className="mt-8 grid gap-5 sm:grid-cols-2"
+            className="mt-6 grid gap-4 sm:grid-cols-2"
             onSubmit={(e) => {
               e.preventDefault();
               handleDispatch("whatsapp");
@@ -373,7 +369,7 @@ function SmartInquiryFormContent({
           className="animate-fade-in"
         >
           <form
-            className="mt-8 grid gap-5 sm:grid-cols-2"
+            className="mt-6 grid gap-4 sm:grid-cols-2"
             onSubmit={(e) => {
               e.preventDefault();
               handleDispatch("whatsapp");

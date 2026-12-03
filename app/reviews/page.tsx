@@ -16,63 +16,58 @@ export const metadata: Metadata = {
 
 export default function ReviewsPage() {
   return (
-    <div className="bg-surface-subtle">
-      <section className="bg-navy-900 py-16 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="animate-fade-up text-xs font-semibold uppercase tracking-wider text-gold-500">
-            Verified Stories &amp; Feedback
+    <div className="bg-surface-white">
+      <section className="border-b border-gold-500/20 bg-gradient-to-b from-surface-cream via-surface-white to-surface-white py-8 sm:py-14">
+        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
+          <p className="animate-fade-up text-xs font-semibold uppercase tracking-wider text-gold-700">
+            Reviews
           </p>
-          <h1 className="animate-fade-up animate-delay-100 mt-3 max-w-3xl font-serif text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-            Trusted by Diaspora Families, Local Households &amp; Trainees
+          <h1 className="animate-fade-up animate-delay-100 mt-3 font-serif text-3xl font-semibold leading-tight tracking-tight text-navy-900 sm:text-5xl">
+            Trusted by Families &amp; Trainees
           </h1>
-          <p className="animate-fade-up animate-delay-200 mt-4 max-w-2xl text-base text-white/80 sm:text-lg">
-            See how BDC delivers compassionate bedside care, accurate reporting,
-            and globally portable caregiver skills.
-          </p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <ReviewsShowcase reviews={reviews} />
+      <section className="bg-surface-white py-10 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ReviewsShowcase reviews={reviews} />
+        </div>
+      </section>
 
-        <Reveal delayMs={80}>
-          <div className="mt-16 rounded-3xl border border-gold-500/35 bg-surface-white p-8 shadow-sm sm:p-10">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+      <section className="border-t border-gold-500/20 bg-surface-cream py-10 sm:py-12">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-white p-6 sm:flex-row sm:items-center sm:p-8">
+              <div>
+                <h2 className="font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
                   Share Your Experience
-                </p>
-                <h2 className="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
-                  Share Your Review With BDC
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-navy-900/75 sm:text-base">
-                  Have you booked care for a loved one or completed caregiver
-                  training with us? Send your feedback directly to our team via
-                  WhatsApp or Email for verification and publication.
+                <p className="mt-1 text-sm text-navy-900/75 sm:text-base">
+                  Booked care or trained with BDC? Send your review directly.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row">
+              <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
                 <a
                   href={buildReviewSubmissionWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
-                  <span>Share Your Review on WhatsApp</span>
+                  <span>WhatsApp</span>
                 </a>
                 <a
                   href={buildReviewSubmissionMailtoUrl()}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-surface-cream px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-navy-900/40"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gold-500/55 bg-surface-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-600 hover:bg-surface-cream"
                 >
                   <MailIcon className="h-4 w-4 text-gold-600" />
-                  <span>Submit via Email</span>
+                  <span>Email</span>
                 </a>
               </div>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </div>
   );
