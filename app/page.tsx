@@ -18,30 +18,30 @@ export default function HomePage() {
       <WhyChooseUs />
       <DiasporaAndTrainingBanner />
 
-      <section className="border-t border-navy-900/10 bg-surface-subtle py-16 sm:py-20">
+      <section className="border-t border-navy-900/10 bg-surface-subtle py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div className="max-w-2xl">
+            <div className="flex items-end justify-between gap-4">
+              <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-                  Trusted by Families &amp; Trainees
+                  Reviews
                 </p>
-                <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
-                  Real Peace of Mind Across Continents
+                <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl">
+                  Trusted by Families
                 </h2>
               </div>
               <Link
                 href="/reviews"
-                className="group inline-flex items-center gap-2 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-navy-800"
+                className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
               >
-                <span>Read all reviews</span>
+                <span>Read all</span>
                 <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </div>
           </Reveal>
 
-          <div className="mt-10">
-            <TestimonialGrid reviews={featuredReviews} />
+          <div className="mt-8">
+            <TestimonialGrid reviews={featuredReviews} compact />
           </div>
         </div>
       </section>

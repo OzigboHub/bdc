@@ -4,14 +4,22 @@ import { Reveal } from "@/components/ui/Reveal";
 
 interface TestimonialGridProps {
   reviews: readonly Review[];
+  compact?: boolean;
 }
 
-export function TestimonialGrid({ reviews }: TestimonialGridProps) {
+export function TestimonialGrid({
+  reviews,
+  compact = false,
+}: TestimonialGridProps) {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {reviews.map((review, index) => (
         <Reveal key={review.id} delayMs={index * 80} className="flex">
-          <article className="flex w-full flex-col justify-between rounded-2xl border border-navy-900/10 bg-surface-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+          <article
+            className={`flex w-full flex-col justify-between rounded-2xl border border-navy-900/10 bg-surface-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+              compact ? "p-5" : "p-6"
+            }`}
+          >
             <div>
               <div className="flex items-center justify-between gap-2">
                 <span className="rounded-full bg-surface-cream px-3 py-1 text-xs font-semibold text-navy-900">
@@ -30,12 +38,16 @@ export function TestimonialGrid({ reviews }: TestimonialGridProps) {
                 </div>
               </div>
 
-              <blockquote className="mt-4 text-sm leading-relaxed text-navy-900/85">
+              <blockquote
+                className={`mt-4 text-sm leading-relaxed text-navy-900/85 ${
+                  compact ? "line-clamp-3" : ""
+                }`}
+              >
                 &ldquo;{review.quote}&rdquo;
               </blockquote>
             </div>
 
-            <div className="mt-6 border-t border-navy-900/10 pt-4">
+            <div className="mt-5 border-t border-navy-900/10 pt-3.5">
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                 {review.highlight}
               </p>
