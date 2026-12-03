@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -33,7 +34,73 @@ export async function generateMetadata({
   };
 }
 
-export default async function ServiceDetailPage({
+export default function ServiceDetailPage({
+  params,
+}: ServiceDetailPageProps) {
+  return (
+    <div className="bg-surface-white">
+      <Suspense fallback={<ServiceDetailFallback />}>
+        <ServiceDetailContent params={params} />
+      </Suspense>
+    </div>
+  );
+}
+
+function ServiceDetailFallback() {
+  return (
+    <div aria-busy="true" aria-label="Loading service details">
+      <section className="border-b border-gold-500/20 bg-gradient-to-b from-surface-cream via-surface-white to-surface-white py-8 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-2 text-xs font-medium text-navy-900/65"
+          >
+            <Link href="/services" className="transition-colors hover:text-navy-900">
+              Services
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span className="inline-block h-3.5 w-28 animate-pulse rounded bg-navy-900/10" />
+          </nav>
+
+          <div className="mt-5 grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="h-3.5 w-24 animate-pulse rounded bg-gold-500/25" />
+              <div className="mt-3 h-10 w-5/6 animate-pulse rounded-lg bg-navy-900/10 sm:h-12" />
+              <div className="mt-3 space-y-2">
+                <div className="h-4 w-full animate-pulse rounded bg-navy-900/10" />
+                <div className="h-4 w-4/5 animate-pulse rounded bg-navy-900/10" />
+              </div>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+                <div className="h-11 w-full animate-pulse rounded-xl bg-navy-900/10 sm:w-48" />
+                <div className="h-11 w-full animate-pulse rounded-xl bg-navy-900/10 sm:w-36" />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="aspect-[16/10] w-full animate-pulse rounded-2xl border border-gold-500/25 bg-surface-cream" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-surface-white py-10 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="h-8 w-44 animate-pulse rounded-lg bg-navy-900/10" />
+          <div className="mt-6 grid gap-3 sm:grid-cols-2">
+            {[0, 1, 2, 3].map((slot) => (
+              <div
+                key={slot}
+                className="h-16 animate-pulse rounded-2xl border border-gold-500/20 bg-surface-cream/60"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+async function ServiceDetailContent({
   params,
 }: ServiceDetailPageProps) {
   const { slug } = await params;
@@ -52,7 +119,7 @@ export default async function ServiceDetailPage({
         )}`;
 
   return (
-    <div className="bg-surface-white">
+    <>
       <section className="border-b border-gold-500/20 bg-gradient-to-b from-surface-cream via-surface-white to-surface-white py-8 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
@@ -185,6 +252,6 @@ export default async function ServiceDetailPage({
           </Reveal>
         </div>
       </section>
-    </div>
+    </>
   );
 }
