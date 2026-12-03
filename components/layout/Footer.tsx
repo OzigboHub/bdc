@@ -5,12 +5,8 @@ import {
   buildTelUrl,
   buildWhatsAppUrl,
 } from "@/lib/contactLinks";
-import {
-  BdcLogoMark,
-  MailIcon,
-  PhoneIcon,
-  WhatsAppIcon,
-} from "@/components/ui/Icons";
+import { BdcLogo } from "@/components/ui/BdcLogo";
+import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 export function Footer() {
   return (
@@ -19,7 +15,7 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3">
-              <BdcLogoMark className="h-11 w-11 shrink-0" />
+              <BdcLogo variant="dark" className="shrink-0" />
               <div>
                 <p className="text-base font-bold text-white">
                   {siteConfig.brandName}
@@ -100,7 +96,7 @@ export function Footer() {
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>
-            &copy; {siteConfig.copyrightYear} {siteConfig.brandName}. All rights
+            &copy; {siteConfig.copyrightYear} {siteConfig.legalName}. All rights
             reserved.
           </p>
           <p>

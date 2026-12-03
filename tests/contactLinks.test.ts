@@ -15,6 +15,8 @@ import {
 
 describe("siteConfig", () => {
   it("stores local display format and E.164 dialing formats per PRD", () => {
+    assert.equal(siteConfig.brandName, "Bulah Diaspora Healthcare Services");
+    assert.equal(siteConfig.legalName, "Bulah Diaspora Care Ltd.");
     assert.equal(siteConfig.phoneDisplay, "0802 749 6415");
     assert.equal(siteConfig.phoneE164, "+2348027496415");
     assert.equal(siteConfig.whatsappNumber, "2348027496415");

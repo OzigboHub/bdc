@@ -5,8 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/contactLinks";
+import { BdcLogo } from "@/components/ui/BdcLogo";
 import {
-  BdcLogoMark,
   CloseIcon,
   MenuIcon,
   PhoneIcon,
@@ -45,7 +45,7 @@ export function Navbar() {
           className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-600"
           onClick={() => setMobileOpen(false)}
         >
-          <BdcLogoMark className="h-10 w-10 shrink-0" />
+          <BdcLogo variant="light" className="shrink-0" />
           <div className="leading-tight">
             <span className="block text-sm font-bold tracking-tight text-navy-900 sm:text-base">
               {siteConfig.brandName}

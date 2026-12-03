@@ -5,6 +5,7 @@ export interface NavItem {
 
 export const siteConfig = {
   brandName: "Bulah Diaspora Healthcare Services",
+  legalName: "Bulah Diaspora Care Ltd.",
   shortName: "BDC",
   tagline: "Caring beyond Borders",
   footerTagline: "Empathetic Care. Professional Support. Peace of Mind.",

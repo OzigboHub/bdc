@@ -4,41 +4,6 @@ interface IconProps {
   className?: string;
 }
 
-export function BdcLogoMark({ className = "h-10 w-10" }: IconProps) {
-  return (
-    <svg
-      viewBox="0 0 44 44"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <rect width="44" height="44" rx="12" fill="#0F294A" />
-      <rect
-        x="1.5"
-        y="1.5"
-        width="41"
-        height="41"
-        rx="10.5"
-        stroke="#D4AF37"
-        strokeOpacity="0.65"
-        strokeWidth="1.5"
-      />
-      <path
-        d="M22 10C15.925 10 11 14.925 11 21C11 28.4 22 34.5 22 34.5C22 34.5 33 28.4 33 21C33 14.925 28.075 10 22 10Z"
-        stroke="#D4AF37"
-        strokeWidth="2"
-      />
-      <path
-        d="M22 15.5V25.5M17 20.5H27"
-        stroke="#FFFFFF"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 export function WhatsAppIcon({ className = "h-5 w-5" }: IconProps) {
   return (
     <svg
