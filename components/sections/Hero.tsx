@@ -16,7 +16,7 @@ export function Hero() {
             Trusted Care for Loved Ones in Nigeria.
           </h1>
 
-          <p className="animate-fade-up animate-delay-200 mx-auto mt-3 max-w-xl text-base text-navy-900/75 sm:text-lg">
+          <p className="animate-fade-up animate-delay-200 mx-auto mt-3 hidden max-w-xl text-base text-navy-900/75 sm:block sm:text-lg">
             24/7 hospital bedside, home, and elder care — wherever you are.
           </p>
 
