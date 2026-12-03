@@ -19,10 +19,10 @@ export function BdcLogo({ variant = "light", className = "" }: BdcLogoProps) {
   return (
     <span className={`${wrapperStyles} ${className}`.trim()}>
       <Image
-        src="/images/bdc-logo.jpg"
+        src="/images/bdc-logo.png"
         alt="Bulah Diaspora Care Ltd. (BDC) logo"
-        width={111}
-        height={87}
+        width={1264}
+        height={848}
         priority
         className={imageStyles}
       />
