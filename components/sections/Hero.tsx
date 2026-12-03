@@ -20,7 +20,7 @@ export function Hero() {
             24/7 hospital bedside, home, and elder care — wherever you are.
           </p>
 
-          <div className="animate-fade-up animate-delay-300 mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div className="animate-fade-up animate-delay-300 mt-6 hidden items-center justify-center gap-3 sm:flex sm:flex-row">
             <a
               href={buildWhatsAppUrl(
                 "Hello BDC, I would like to book professional care for a loved one in Nigeria.",
@@ -43,7 +43,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="animate-fade-up animate-delay-300 mx-auto mt-8 max-w-5xl sm:mt-10">
+        <div className="animate-fade-up animate-delay-300 mx-auto mt-6 max-w-5xl sm:mt-10">
           <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-gold-500/25 bg-surface-cream shadow-md sm:aspect-[21/9] sm:rounded-3xl">
             <Image
               src="/images/hero-care.jpg"
