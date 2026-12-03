@@ -65,7 +65,7 @@ export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
       </div>
 
       {selectedCategory === "all" ? (
-        <div className="mt-10 space-y-12">
+        <div key={selectedCategory} className="animate-fade-in mt-10 space-y-12">
           {CATEGORIES.map((category) => {
             const group = reviews.filter((r) => r.category === category);
             return (
@@ -81,7 +81,7 @@ export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
           })}
         </div>
       ) : (
-        <div className="mt-10">
+        <div key={selectedCategory} className="animate-fade-in mt-10">
           <TestimonialGrid
             reviews={reviews.filter((r) => r.category === selectedCategory)}
           />

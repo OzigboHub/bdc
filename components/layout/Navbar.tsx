@@ -91,7 +91,7 @@ export function Navbar() {
             href={buildWhatsAppUrl(WHATSAPP_NAV_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-hover"
+            className="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-hover"
           >
             <WhatsAppIcon className="h-4 w-4" />
             <span>Contact on WhatsApp</span>
@@ -117,7 +117,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-navigation"
-          className="border-t border-navy-900/10 bg-surface-white px-4 pb-5 pt-3 md:hidden"
+          className="animate-slide-down border-t border-navy-900/10 bg-surface-white px-4 pb-5 pt-3 md:hidden"
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {siteConfig.navLinks.map((item) => {

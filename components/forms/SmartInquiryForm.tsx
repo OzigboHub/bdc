@@ -280,7 +280,12 @@ function SmartInquiryFormContent({
       </div>
 
       {activeTab === "care" ? (
-        <div role="tabpanel" id="panel-care" aria-labelledby="tab-care">
+        <div
+          role="tabpanel"
+          id="panel-care"
+          aria-labelledby="tab-care"
+          className="animate-fade-in"
+        >
           <form
             className="mt-8 grid gap-5 sm:grid-cols-2"
             onSubmit={(e) => {
@@ -361,7 +366,12 @@ function SmartInquiryFormContent({
           </form>
         </div>
       ) : (
-        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training">
+        <div
+          role="tabpanel"
+          id="panel-training"
+          aria-labelledby="tab-training"
+          className="animate-fade-in"
+        >
           <form
             className="mt-8 grid gap-5 sm:grid-cols-2"
             onSubmit={(e) => {
