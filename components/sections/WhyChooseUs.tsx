@@ -6,7 +6,7 @@ export function WhyChooseUs() {
     <section className="border-y border-navy-900/10 bg-surface-subtle py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+          <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
             Why Choose BDC
           </p>
           <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">

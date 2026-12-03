@@ -39,7 +39,7 @@ export default function AboutPage() {
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
               Our Story &amp; Mission
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900">
@@ -58,7 +58,7 @@ export default function AboutPage() {
       <section className="border-y border-navy-900/10 bg-surface-cream py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
               Training &amp; Workforce Model
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900 sm:text-4xl">
@@ -95,7 +95,7 @@ export default function AboutPage() {
       <section className="bg-surface-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
               How It Works
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold text-navy-900 sm:text-4xl">
@@ -115,7 +115,7 @@ export default function AboutPage() {
                 <h3 className="mt-4 font-serif text-xl font-semibold text-navy-900">
                   {step.title}
                 </h3>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gold-600">
+                <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-gold-700">
                   {step.subtitle}
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-navy-900/75">

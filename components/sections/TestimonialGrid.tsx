@@ -19,6 +19,7 @@ export function TestimonialGrid({ reviews }: TestimonialGridProps) {
                 {reviewCategoryLabels[review.category]}
               </span>
               <div
+                role="img"
                 className="flex items-center gap-0.5 text-gold-500"
                 aria-label="5 out of 5 stars"
               >
@@ -36,7 +37,7 @@ export function TestimonialGrid({ reviews }: TestimonialGridProps) {
           </div>
 
           <div className="mt-6 border-t border-navy-900/10 pt-4">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
               {review.highlight}
             </p>
             <p className="mt-1 text-sm font-bold text-navy-900">

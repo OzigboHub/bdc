@@ -42,5 +42,5 @@ export function validateTrainingInquiry(
 export function hasValidationErrors<T extends string>(
   errors: ValidationErrors<T>,
 ): boolean {
-  return Object.keys(errors).length > 0;
+  return Object.values(errors).some(Boolean);
 }

@@ -54,3 +54,9 @@ describe("validateTrainingInquiry", () => {
     assert.ok(errors.cityState);
   });
 });
+
+describe("hasValidationErrors", () => {
+  it("returns false when error keys have undefined values", () => {
+    assert.equal(hasValidationErrors({ name: undefined }), false);
+  });
+});

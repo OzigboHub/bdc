@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   buildCareInquiryMessage,
@@ -21,6 +21,7 @@ import {
 import { MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
 
 type InquiryTab = "care" | "training";
+type DispatchChannel = "whatsapp" | "email";
 
 const CARE_SERVICES: readonly CareServiceOption[] = [
   "Hospital Bedside Care",
@@ -37,6 +38,97 @@ const TRAINING_GOALS: readonly TrainingGoalOption[] = [
 function isCareService(value: string | null): value is CareServiceOption {
   return (
     value !== null && (CARE_SERVICES as readonly string[]).includes(value)
+  );
+}
+
+function getTabButtonClassName(isActive: boolean): string {
+  return `rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+    isActive
+      ? "bg-navy-900 text-white shadow-sm"
+      : "text-navy-900/75 hover:text-navy-900"
+  }`;
+}
+
+function dispatchInquiryMessage(
+  channel: DispatchChannel,
+  emailSubject: string,
+  message: string,
+) {
+  if (channel === "whatsapp") {
+    window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+  } else {
+    window.location.href = buildMailtoUrl(emailSubject, message);
+  }
+}
+
+function ValidatedTextField({
+  id,
+  label,
+  value,
+  placeholder,
+  error,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  placeholder: string;
+  error?: string;
+  onChange: (value: string) => void;
+}) {
+  const errorId = `${id}-error`;
+
+  return (
+    <div>
+      <label htmlFor={id} className="block text-sm font-semibold text-navy-900">
+        {label}
+      </label>
+      <input
+        id={id}
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? errorId : undefined}
+        className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+      />
+      {error && (
+        <p
+          id={errorId}
+          role="alert"
+          className="mt-1 text-xs font-medium text-red-700"
+        >
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function InquiryActionButtons({
+  onEmailClick,
+}: {
+  onEmailClick: () => void;
+}) {
+  return (
+    <div className="mt-2 flex flex-col gap-3 sm:col-span-2 sm:flex-row">
+      <button
+        type="submit"
+        className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
+      >
+        <WhatsAppIcon className="h-4 w-4" />
+        <span>Send via WhatsApp</span>
+      </button>
+      <button
+        type="button"
+        onClick={onEmailClick}
+        className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-surface-cream px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/40"
+      >
+        <MailIcon className="h-4 w-4 text-gold-600" />
+        <span>Send via Email</span>
+      </button>
+    </div>
   );
 }
 
@@ -66,6 +158,8 @@ function SmartInquiryFormContent({
   initialService: CareServiceOption;
 }) {
   const [activeTab, setActiveTab] = useState<InquiryTab>(initialTab);
+  const careTabRef = useRef<HTMLButtonElement>(null);
+  const trainingTabRef = useRef<HTMLButtonElement>(null);
 
   const [careForm, setCareForm] = useState<CareInquiryPayload>({
     name: "",
@@ -88,22 +182,37 @@ function SmartInquiryFormContent({
     ValidationErrors<keyof TrainingInquiryPayload>
   >({});
 
-  function handleDispatch(channel: "whatsapp" | "email") {
+  function handleTabKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    currentTab: InquiryTab,
+  ) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+      return;
+    }
+
+    event.preventDefault();
+    const nextTab: InquiryTab = currentTab === "care" ? "training" : "care";
+    setActiveTab(nextTab);
+
+    if (nextTab === "care") {
+      careTabRef.current?.focus();
+    } else {
+      trainingTabRef.current?.focus();
+    }
+  }
+
+  function handleDispatch(channel: DispatchChannel) {
     if (activeTab === "care") {
       const errors = validateCareInquiry(careForm);
       setCareErrors(errors);
       if (hasValidationErrors(errors)) {
         return;
       }
-      const message = buildCareInquiryMessage(careForm);
-      if (channel === "whatsapp") {
-        window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-      } else {
-        window.location.href = buildMailtoUrl(
-          `BDC Care Booking: ${careForm.serviceNeeded}`,
-          message,
-        );
-      }
+      dispatchInquiryMessage(
+        channel,
+        `BDC Care Booking: ${careForm.serviceNeeded}`,
+        buildCareInquiryMessage(careForm),
+      );
       return;
     }
 
@@ -112,21 +221,17 @@ function SmartInquiryFormContent({
     if (hasValidationErrors(errors)) {
       return;
     }
-    const message = buildTrainingInquiryMessage(trainingForm);
-    if (channel === "whatsapp") {
-      window.open(buildWhatsAppUrl(message), "_blank", "noopener,noreferrer");
-    } else {
-      window.location.href = buildMailtoUrl(
-        "BDC Caregiver Training Application",
-        message,
-      );
-    }
+    dispatchInquiryMessage(
+      channel,
+      "BDC Caregiver Training Application",
+      buildTrainingInquiryMessage(trainingForm),
+    );
   }
 
   return (
     <div className="rounded-3xl border border-navy-900/10 bg-surface-white p-6 shadow-sm sm:p-10">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
           Smart Inquiry Builder
         </p>
         <h2 className="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
@@ -144,217 +249,147 @@ function SmartInquiryFormContent({
         className="mt-6 grid gap-2 rounded-2xl bg-surface-subtle p-1.5 sm:grid-cols-2"
       >
         <button
+          ref={careTabRef}
+          id="tab-care"
           type="button"
           role="tab"
           aria-selected={activeTab === "care"}
+          aria-controls="panel-care"
+          tabIndex={activeTab === "care" ? 0 : -1}
           onClick={() => setActiveTab("care")}
-          className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-            activeTab === "care"
-              ? "bg-navy-900 text-white shadow-sm"
-              : "text-navy-900/75 hover:text-navy-900"
-          }`}
+          onKeyDown={(e) => handleTabKeyDown(e, "care")}
+          className={getTabButtonClassName(activeTab === "care")}
         >
           Book Care for a Loved One
         </button>
 
         <button
+          ref={trainingTabRef}
+          id="tab-training"
           type="button"
           role="tab"
           aria-selected={activeTab === "training"}
+          aria-controls="panel-training"
+          tabIndex={activeTab === "training" ? 0 : -1}
           onClick={() => setActiveTab("training")}
-          className={`rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-            activeTab === "training"
-              ? "bg-navy-900 text-white shadow-sm"
-              : "text-navy-900/75 hover:text-navy-900"
-          }`}
+          onKeyDown={(e) => handleTabKeyDown(e, "training")}
+          className={getTabButtonClassName(activeTab === "training")}
         >
           Apply for Caregiver Training
         </button>
       </div>
 
       {activeTab === "care" ? (
-        <form
-          className="mt-8 grid gap-5 sm:grid-cols-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleDispatch("whatsapp");
-          }}
-          noValidate
-        >
-          <div>
-            <label
-              htmlFor="care-name"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Your Name
-            </label>
-            <input
+        <div role="tabpanel" id="panel-care" aria-labelledby="tab-care">
+          <form
+            className="mt-8 grid gap-5 sm:grid-cols-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleDispatch("whatsapp");
+            }}
+            noValidate
+          >
+            <ValidatedTextField
               id="care-name"
-              type="text"
+              label="Your Name"
               value={careForm.name}
-              onChange={(e) => {
-                setCareForm({ ...careForm, name: e.target.value });
+              onChange={(value) => {
+                setCareForm({ ...careForm, name: value });
                 if (careErrors.name) {
                   setCareErrors({ ...careErrors, name: undefined });
                 }
               }}
               placeholder="e.g. Adaeze Okafor"
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+              error={careErrors.name}
             />
-            {careErrors.name && (
-              <p className="mt-1 text-xs font-medium text-red-700">
-                {careErrors.name}
-              </p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="care-caller-location"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Your Location (Country / City)
-            </label>
-            <input
+            <ValidatedTextField
               id="care-caller-location"
-              type="text"
+              label="Your Location (Country / City)"
               value={careForm.callerLocation}
-              onChange={(e) => {
-                setCareForm({ ...careForm, callerLocation: e.target.value });
+              onChange={(value) => {
+                setCareForm({ ...careForm, callerLocation: value });
                 if (careErrors.callerLocation) {
                   setCareErrors({ ...careErrors, callerLocation: undefined });
                 }
               }}
               placeholder="e.g. London, UK or Abuja, Nigeria"
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+              error={careErrors.callerLocation}
             />
-            {careErrors.callerLocation && (
-              <p className="mt-1 text-xs font-medium text-red-700">
-                {careErrors.callerLocation}
-              </p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="care-service"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Service Needed
-            </label>
-            <select
-              id="care-service"
-              value={careForm.serviceNeeded}
-              onChange={(e) =>
-                setCareForm({
-                  ...careForm,
-                  serviceNeeded: e.target.value as CareServiceOption,
-                })
-              }
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-            >
-              {CARE_SERVICES.map((service) => (
-                <option key={service} value={service}>
-                  {service}
-                </option>
-              ))}
-            </select>
-          </div>
+            <div>
+              <label
+                htmlFor="care-service"
+                className="block text-sm font-semibold text-navy-900"
+              >
+                Service Needed
+              </label>
+              <select
+                id="care-service"
+                value={careForm.serviceNeeded}
+                onChange={(e) =>
+                  setCareForm({
+                    ...careForm,
+                    serviceNeeded: e.target.value as CareServiceOption,
+                  })
+                }
+                className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+              >
+                {CARE_SERVICES.map((service) => (
+                  <option key={service} value={service}>
+                    {service}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-          <div>
-            <label
-              htmlFor="care-patient-location"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Patient City / Hospital in Nigeria
-            </label>
-            <input
+            <ValidatedTextField
               id="care-patient-location"
-              type="text"
+              label="Patient City / Hospital in Nigeria"
               value={careForm.patientLocation}
-              onChange={(e) => {
-                setCareForm({ ...careForm, patientLocation: e.target.value });
+              onChange={(value) => {
+                setCareForm({ ...careForm, patientLocation: value });
                 if (careErrors.patientLocation) {
                   setCareErrors({ ...careErrors, patientLocation: undefined });
                 }
               }}
               placeholder="e.g. LUTH Lagos, or Lekki Phase 1"
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+              error={careErrors.patientLocation}
             />
-            {careErrors.patientLocation && (
-              <p className="mt-1 text-xs font-medium text-red-700">
-                {careErrors.patientLocation}
-              </p>
-            )}
-          </div>
 
-          <div className="mt-2 flex flex-col gap-3 sm:col-span-2 sm:flex-row">
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Send via WhatsApp</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDispatch("email")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-surface-cream px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/40"
-            >
-              <MailIcon className="h-4 w-4 text-gold-600" />
-              <span>Send via Email</span>
-            </button>
-          </div>
-        </form>
+            <InquiryActionButtons onEmailClick={() => handleDispatch("email")} />
+          </form>
+        </div>
       ) : (
-        <form
-          className="mt-8 grid gap-5 sm:grid-cols-2"
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleDispatch("whatsapp");
-          }}
-          noValidate
-        >
-          <div>
-            <label
-              htmlFor="training-name"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Full Name
-            </label>
-            <input
+        <div role="tabpanel" id="panel-training" aria-labelledby="tab-training">
+          <form
+            className="mt-8 grid gap-5 sm:grid-cols-2"
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleDispatch("whatsapp");
+            }}
+            noValidate
+          >
+            <ValidatedTextField
               id="training-name"
-              type="text"
+              label="Full Name"
               value={trainingForm.fullName}
-              onChange={(e) => {
-                setTrainingForm({ ...trainingForm, fullName: e.target.value });
+              onChange={(value) => {
+                setTrainingForm({ ...trainingForm, fullName: value });
                 if (trainingErrors.fullName) {
                   setTrainingErrors({ ...trainingErrors, fullName: undefined });
                 }
               }}
               placeholder="e.g. Chinedu Eze"
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+              error={trainingErrors.fullName}
             />
-            {trainingErrors.fullName && (
-              <p className="mt-1 text-xs font-medium text-red-700">
-                {trainingErrors.fullName}
-              </p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="training-city"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              City / State in Nigeria
-            </label>
-            <input
+            <ValidatedTextField
               id="training-city"
-              type="text"
+              label="City / State in Nigeria"
               value={trainingForm.cityState}
-              onChange={(e) => {
-                setTrainingForm({ ...trainingForm, cityState: e.target.value });
+              onChange={(value) => {
+                setTrainingForm({ ...trainingForm, cityState: value });
                 if (trainingErrors.cityState) {
                   setTrainingErrors({
                     ...trainingErrors,
@@ -363,82 +398,63 @@ function SmartInquiryFormContent({
                 }
               }}
               placeholder="e.g. Ikeja, Lagos State"
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 placeholder:text-navy-900/40 focus:border-navy-900 focus:outline-none"
+              error={trainingErrors.cityState}
             />
-            {trainingErrors.cityState && (
-              <p className="mt-1 text-xs font-medium text-red-700">
-                {trainingErrors.cityState}
-              </p>
-            )}
-          </div>
 
-          <div>
-            <label
-              htmlFor="training-experience"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Prior Healthcare Experience
-            </label>
-            <select
-              id="training-experience"
-              value={trainingForm.hasExperience}
-              onChange={(e) =>
-                setTrainingForm({
-                  ...trainingForm,
-                  hasExperience: e.target.value as "Yes" | "No",
-                })
-              }
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-            >
-              <option value="No">No — Starting fresh</option>
-              <option value="Yes">Yes — Prior clinical or care experience</option>
-            </select>
-          </div>
-
-          <div>
-            <label
-              htmlFor="training-goal"
-              className="block text-sm font-semibold text-navy-900"
-            >
-              Primary Goal
-            </label>
-            <select
-              id="training-goal"
-              value={trainingForm.primaryGoal}
-              onChange={(e) =>
-                setTrainingForm({
-                  ...trainingForm,
-                  primaryGoal: e.target.value as TrainingGoalOption,
-                })
-              }
-              className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
-            >
-              {TRAINING_GOALS.map((goal) => (
-                <option key={goal} value={goal}>
-                  {goal}
+            <div>
+              <label
+                htmlFor="training-experience"
+                className="block text-sm font-semibold text-navy-900"
+              >
+                Prior Healthcare Experience
+              </label>
+              <select
+                id="training-experience"
+                value={trainingForm.hasExperience}
+                onChange={(e) =>
+                  setTrainingForm({
+                    ...trainingForm,
+                    hasExperience: e.target.value as "Yes" | "No",
+                  })
+                }
+                className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+              >
+                <option value="No">No — Starting fresh</option>
+                <option value="Yes">
+                  Yes — Prior clinical or care experience
                 </option>
-              ))}
-            </select>
-          </div>
+              </select>
+            </div>
 
-          <div className="mt-2 flex flex-col gap-3 sm:col-span-2 sm:flex-row">
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>Send via WhatsApp</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDispatch("email")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-navy-900/20 bg-surface-cream px-6 py-3.5 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900/40"
-            >
-              <MailIcon className="h-4 w-4 text-gold-600" />
-              <span>Send via Email</span>
-            </button>
-          </div>
-        </form>
+            <div>
+              <label
+                htmlFor="training-goal"
+                className="block text-sm font-semibold text-navy-900"
+              >
+                Primary Goal
+              </label>
+              <select
+                id="training-goal"
+                value={trainingForm.primaryGoal}
+                onChange={(e) =>
+                  setTrainingForm({
+                    ...trainingForm,
+                    primaryGoal: e.target.value as TrainingGoalOption,
+                  })
+                }
+                className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+              >
+                {TRAINING_GOALS.map((goal) => (
+                  <option key={goal} value={goal}>
+                    {goal}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <InquiryActionButtons onEmailClick={() => handleDispatch("email")} />
+          </form>
+        </div>
       )}
     </div>
   );

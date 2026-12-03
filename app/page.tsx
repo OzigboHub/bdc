@@ -21,7 +21,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                 Trusted by Families &amp; Trainees
               </p>
               <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">

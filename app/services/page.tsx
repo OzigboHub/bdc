@@ -69,11 +69,11 @@ export default function ServicesPage() {
               <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-5">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-900 text-gold-500">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy-900 text-gold-500">
                       <ServiceIcon name={pillar.icon} className="h-6 w-6" />
                     </span>
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+                      <span className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                         Pillar 0{index + 1} &bull; {pillar.category}
                       </span>
                       <h2 className="font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">
@@ -109,7 +109,7 @@ export default function ServicesPage() {
                   <div className="mt-4">
                     <Link
                       href={contactHref}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-600"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
                     >
                       <span>Use Smart Inquiry Builder</span>
                       <ArrowRightIcon className="h-4 w-4" />
@@ -119,7 +119,7 @@ export default function ServicesPage() {
 
                 <div className="lg:col-span-7">
                   <div className="rounded-2xl border border-navy-900/10 bg-surface-white p-6">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                       What Is Included
                     </h3>
                     <ul className="mt-4 space-y-3.5">

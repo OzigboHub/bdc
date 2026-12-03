@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "@/components/ui/Icons";
 
 interface CopyEmailButtonProps {
@@ -9,12 +9,32 @@ interface CopyEmailButtonProps {
 
 export function CopyEmailButton({ email }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, []);
 
   async function handleCopy() {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current);
+      resetTimerRef.current = null;
+    }
+
     try {
       await navigator.clipboard.writeText(email);
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2500);
+      resetTimerRef.current = window.setTimeout(() => {
+        setCopied(false);
+        resetTimerRef.current = null;
+      }, 2500);
     } catch {
       setCopied(false);
     }
@@ -28,7 +48,7 @@ export function CopyEmailButton({ email }: CopyEmailButtonProps) {
     >
       {copied ? (
         <>
-          <CheckIcon className="h-3.5 w-3.5 text-whatsapp" />
+          <CheckIcon className="h-3.5 w-3.5 text-gold-700" />
           <span>Copied</span>
         </>
       ) : (

@@ -37,7 +37,7 @@ export default function ReviewsPage() {
         <div className="mt-16 rounded-3xl border border-gold-500/35 bg-surface-white p-8 shadow-sm sm:p-10">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
                 Share Your Experience
               </p>
               <h2 className="mt-2 font-serif text-2xl font-semibold text-navy-900 sm:text-3xl">

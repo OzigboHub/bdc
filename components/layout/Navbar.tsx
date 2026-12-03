@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/data/siteConfig";
@@ -13,9 +13,29 @@ import {
   WhatsAppIcon,
 } from "@/components/ui/Icons";
 
+const WHATSAPP_NAV_MESSAGE =
+  "Hello BDC, I would like to speak with your care coordination team.";
+
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mobileOpen) {
+      return;
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-navy-900/10 bg-surface-white/95 backdrop-blur-md">
@@ -30,7 +50,7 @@ export function Navbar() {
             <span className="block text-sm font-bold tracking-tight text-navy-900 sm:text-base">
               {siteConfig.brandName}
             </span>
-            <span className="block font-serif text-xs italic text-gold-600">
+            <span className="block font-serif text-xs italic text-gold-700">
               {siteConfig.tagline}
             </span>
           </div>
@@ -46,6 +66,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={`text-sm font-medium transition-colors ${
                   isActive
                     ? "text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-8"
@@ -67,9 +88,7 @@ export function Navbar() {
             <span>{siteConfig.phoneDisplay}</span>
           </a>
           <a
-            href={buildWhatsAppUrl(
-              "Hello BDC, I would like to speak with your care coordination team.",
-            )}
+            href={buildWhatsAppUrl(WHATSAPP_NAV_MESSAGE)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-lg bg-whatsapp px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-whatsapp-hover"
@@ -83,6 +102,7 @@ export function Navbar() {
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           className="inline-flex items-center justify-center rounded-lg border border-navy-900/15 p-2 text-navy-900 md:hidden"
         >
@@ -95,7 +115,10 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-navy-900/10 bg-surface-white px-4 pb-5 pt-3 md:hidden">
+        <div
+          id="mobile-navigation"
+          className="border-t border-navy-900/10 bg-surface-white px-4 pb-5 pt-3 md:hidden"
+        >
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {siteConfig.navLinks.map((item) => {
               const isActive = pathname === item.href;
@@ -103,6 +126,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  aria-current={isActive ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                   className={`rounded-lg px-3 py-2.5 text-sm font-medium ${
                     isActive
@@ -118,9 +142,7 @@ export function Navbar() {
 
           <div className="mt-4 flex flex-col gap-2.5 border-t border-navy-900/10 pt-4">
             <a
-              href={buildWhatsAppUrl(
-                "Hello BDC, I would like to speak with your care coordination team.",
-              )}
+              href={buildWhatsAppUrl(WHATSAPP_NAV_MESSAGE)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-whatsapp px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-hover"

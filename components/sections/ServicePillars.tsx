@@ -8,7 +8,7 @@ export function ServicePillars() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-wider text-gold-600">
+            <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
               Core Offerings
             </p>
             <h2 className="mt-2 font-serif text-3xl font-semibold tracking-tight text-navy-900 sm:text-4xl">
@@ -65,7 +65,7 @@ export function ServicePillars() {
               <div className="mt-6 pt-2">
                 <Link
                   href={`/services#${pillar.id}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-gold-600"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 transition-colors hover:text-gold-700"
                 >
                   <span>View details</span>
                   <ArrowRightIcon className="h-4 w-4" />

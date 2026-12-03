@@ -20,26 +20,29 @@ interface ReviewsShowcaseProps {
   reviews: readonly Review[];
 }
 
+function getFilterPillClassName(isActive: boolean): string {
+  return `rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+    isActive
+      ? "bg-navy-900 text-white"
+      : "border border-navy-900/15 bg-surface-white text-navy-900 hover:bg-surface-cream"
+  }`;
+}
+
 export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
   const [selectedCategory, setSelectedCategory] = useState<FilterValue>("all");
 
   return (
     <div>
       <div
-        role="tablist"
+        role="group"
         aria-label="Filter reviews by category"
         className="flex flex-wrap gap-2.5"
       >
         <button
           type="button"
-          role="tab"
-          aria-selected={selectedCategory === "all"}
+          aria-pressed={selectedCategory === "all"}
           onClick={() => setSelectedCategory("all")}
-          className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-            selectedCategory === "all"
-              ? "bg-navy-900 text-white"
-              : "border border-navy-900/15 bg-surface-white text-navy-900 hover:bg-surface-cream"
-          }`}
+          className={getFilterPillClassName(selectedCategory === "all")}
         >
           All Categories ({reviews.length})
         </button>
@@ -51,14 +54,9 @@ export function ReviewsShowcase({ reviews }: ReviewsShowcaseProps) {
             <button
               key={category}
               type="button"
-              role="tab"
-              aria-selected={active}
+              aria-pressed={active}
               onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                active
-                  ? "bg-navy-900 text-white"
-                  : "border border-navy-900/15 bg-surface-white text-navy-900 hover:bg-surface-cream"
-              }`}
+              className={getFilterPillClassName(active)}
             >
               {reviewCategoryLabels[category]} ({count})
             </button>
