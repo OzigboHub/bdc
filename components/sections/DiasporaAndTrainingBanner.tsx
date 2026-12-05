@@ -34,7 +34,7 @@ export function DiasporaAndTrainingBanner() {
             <div className="flex w-full flex-col justify-between rounded-2xl border border-navy-900/10 bg-surface-cream p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:shadow-md sm:p-7">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
-                  Train With BDC
+                  Train With BDHS
                 </h2>
                 <p className="mt-2 text-sm text-navy-900/75 sm:text-base">
                   Hands-on caregiver training for work in Nigeria and abroad.

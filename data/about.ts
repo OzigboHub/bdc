@@ -14,27 +14,27 @@ export const aboutStory = {
   headline: "Bridging Distance With Trusted, Professional Care",
   tagline: "Caring beyond Borders",
   paragraphs: [
-    "Bulah Diaspora Healthcare Services (BDC) was founded to answer one deeply personal question for families everywhere: how do you ensure a hospitalized or aging loved one in Nigeria receives dignified, attentive, around-the-clock care when distance or daily commitments keep you away?",
-    "Whether you are coordinating care from the UK, US, Canada, or Europe, or managing a family admission locally in Nigeria, BDC bridges the gap with vetted, professionally trained caregivers, structured family reporting, and compassionate clinical support.",
-    "At the same time, we believe raising care standards across Nigeria starts with investing in caregivers themselves—equipping dedicated individuals with hands-on training to serve with BDC locally and carry internationally respected caregiving skills beyond borders.",
+    "Bulah Diaspora Healthcare Services (BDHS) was founded to answer one deeply personal question for families everywhere: how do you ensure a hospitalized or aging loved one in Nigeria receives dignified, attentive, around-the-clock care when distance or daily commitments keep you away?",
+    "Whether you are coordinating care from the UK, US, Canada, or Europe, or managing a family admission locally in Nigeria, BDHS bridges the gap with vetted, trained caregivers, structured family reporting, and compassionate bedside and home support backed by BDHS's professional healthcare guidance.",
+    "At the same time, we believe raising care standards across Nigeria starts with investing in caregivers themselves—equipping dedicated individuals with hands-on training to serve with BDHS locally and carry internationally respected caregiving skills beyond borders.",
   ],
 } as const;
 
 export const caregiverCommitments: readonly CaregiverCommitment[] = [
   {
-    title: "Sharing Professional Healthcare Knowledge",
+    title: "Professional Healthcare Guidance by BDHS",
     description:
-      "Our training combines practical bedside techniques—patient monitoring, hygiene care, feeding assistance, safe mobility, and dementia support—with disciplined clinical etiquette.",
+      "BDHS provides professional healthcare knowledge, care oversight, and structured guidance from our company team so every hospital or home care plan follows safe, disciplined routines.",
   },
   {
-    title: "Working Side-by-Side Locally",
+    title: "Supervised Bedside & Home Care",
     description:
-      "Graduates have pathways to join BDC's active care workforce, delivering supervised, high-trust hospital bedside and home care across Nigeria alongside experienced coordinators.",
+      "Vetted caregivers work side-by-side under BDHS coordination to deliver reliable day-to-day bedside, recovery, and elder support across Nigeria.",
   },
   {
-    title: "Skills Recognized Beyond Borders",
+    title: "Standards Trusted Beyond Borders",
     description:
-      "We structure our curriculum around global caregiving competencies so trainees gain practical confidence they can apply both locally and when pursuing opportunities abroad.",
+      "BDHS aligns its care coordination and family shift reporting with globally respected caregiving practices so diaspora and local families have steady peace of mind.",
   },
 ] as const;
 
@@ -44,7 +44,7 @@ export const howItWorksSteps: readonly ProcessStep[] = [
     title: "Reach Out",
     subtitle: "WhatsApp, Phone, or Email",
     description:
-      "Contact our 24/7 coordination desk directly on WhatsApp (+234 802 749 6415), by phone, or through our Smart Inquiry Builder for care or training.",
+      "Contact our 24/7 coordination desk directly on WhatsApp (+234 802 749 6415), by phone, or through our Quick Inquiry form for care or training.",
   },
   {
     stepNumber: "02",

@@ -17,6 +17,7 @@ describe("siteConfig", () => {
   it("stores local display format and E.164 dialing formats per PRD", () => {
     assert.equal(siteConfig.brandName, "Bulah Diaspora Healthcare Services");
     assert.equal(siteConfig.legalName, "Bulah Diaspora Care Ltd.");
+    assert.equal(siteConfig.shortName, "BDHS");
     assert.equal(siteConfig.phoneDisplay, "0802 749 6415");
     assert.equal(siteConfig.phoneE164, "+2348027496415");
     assert.equal(siteConfig.whatsappNumber, "2348027496415");
@@ -25,7 +26,8 @@ describe("siteConfig", () => {
       siteConfig.footerTagline,
       "Empathetic Care. Professional Support. Peace of Mind.",
     );
-    assert.equal(siteConfig.navLinks.length, 5);
+    assert.equal(siteConfig.navLinks.length, 6);
+    assert.ok(siteConfig.navLinks.some((link) => link.href === "/equipment"));
   });
 });
 
@@ -36,10 +38,10 @@ describe("contactLinks helpers", () => {
 
   it("builds base and encoded WhatsApp URLs", () => {
     assert.equal(buildWhatsAppUrl(), "https://wa.me/2348027496415");
-    const withMessage = buildWhatsAppUrl("Hello BDC & Team!");
+    const withMessage = buildWhatsAppUrl("Hello BDHS & Team!");
     assert.equal(
       withMessage,
-      "https://wa.me/2348027496415?text=Hello%20BDC%20%26%20Team!",
+      "https://wa.me/2348027496415?text=Hello%20BDHS%20%26%20Team!",
     );
   });
 
@@ -78,18 +80,30 @@ describe("contactLinks helpers", () => {
     assert.ok(message.includes("LUTH, Idi-Araba, Lagos"));
   });
 
-  it("formats caregiver training inquiry message with all four PRD fields", () => {
-    const message = buildTrainingInquiryMessage({
+  it("formats caregiver training inquiry message for starting fresh and experienced roles", () => {
+    const freshMessage = buildTrainingInquiryMessage({
       fullName: "Chinedu Eze",
       cityState: "Enugu, Enugu State",
       hasExperience: "No",
       primaryGoal: "Both",
     });
-    assert.ok(message.includes("Apply for Caregiver Training"));
-    assert.ok(message.includes("Chinedu Eze"));
-    assert.ok(message.includes("Enugu, Enugu State"));
-    assert.ok(message.includes("No"));
-    assert.ok(message.includes("Both"));
+    assert.ok(freshMessage.includes("BDHS"));
+    assert.ok(freshMessage.includes("Apply for Caregiver Training"));
+    assert.ok(freshMessage.includes("Chinedu Eze"));
+    assert.ok(freshMessage.includes("Enugu, Enugu State"));
+    assert.ok(freshMessage.includes("No — Starting fresh"));
+    assert.ok(freshMessage.includes("Both"));
+
+    const experiencedMessage = buildTrainingInquiryMessage({
+      fullName: "Ngozi Okafor",
+      cityState: "Ikeja, Lagos State",
+      hasExperience: "Yes",
+      experienceRole: "Auxiliary Nurse",
+      primaryGoal: "Work with BDHS",
+    });
+    assert.ok(experiencedMessage.includes("Prior Healthcare Experience: Yes"));
+    assert.ok(experiencedMessage.includes("Role / Background: Auxiliary Nurse"));
+    assert.ok(experiencedMessage.includes("Work with BDHS"));
   });
 
   it("builds pre-filled review submission links", () => {

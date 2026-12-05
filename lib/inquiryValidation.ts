@@ -35,6 +35,9 @@ export function validateTrainingInquiry(
   if (!payload.cityState.trim()) {
     errors.cityState = "Please enter your city and state in Nigeria.";
   }
+  if (payload.hasExperience === "Yes" && !payload.experienceRole?.trim()) {
+    errors.experienceRole = "Please select your healthcare role or background.";
+  }
 
   return errors;
 }

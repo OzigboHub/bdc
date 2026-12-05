@@ -63,7 +63,7 @@ export const servicePillars: readonly ServicePillar[] = [
     icon: "hospital",
     image: {
       src: "/images/service-hospital-bedside.jpg",
-      alt: "BDC caregiver reviewing shift notes beside a recovering hospital patient in Nigeria",
+      alt: "BDHS caregiver reviewing shift notes beside a recovering hospital patient in Nigeria",
     },
     items: [
       { title: "Continuous Patient Monitoring" },
@@ -91,7 +91,7 @@ export const servicePillars: readonly ServicePillar[] = [
     icon: "home",
     image: {
       src: "/images/service-home-care.jpg",
-      alt: "BDC caregiver supporting post-hospitalization recovery and medication reminders at home",
+      alt: "BDHS caregiver supporting post-hospitalization recovery and medication reminders at home",
     },
     items: [
       { title: "Daily Living Support (ADLs)" },
@@ -116,7 +116,7 @@ export const servicePillars: readonly ServicePillar[] = [
     icon: "elder",
     image: {
       src: "/images/service-elder-care.jpg",
-      alt: "BDC caregiver providing gentle mobility and fall-prevention support to an elderly woman",
+      alt: "BDHS caregiver providing gentle mobility and fall-prevention support to an elderly woman",
     },
     items: [
       { title: "Specialized Dementia & Memory Support" },
@@ -131,27 +131,27 @@ export const servicePillars: readonly ServicePillar[] = [
     shortTitle: "Caregiver Training & Global Readiness",
     category: "Training & Workforce",
     teaser:
-      "Hands-on clinical training to work with BDC or build portable skills abroad.",
+      "Hands-on clinical training to work with BDHS or build portable skills abroad.",
     exploreLabel: "Explore Caregiver Training",
     summary:
-      "Hands-on clinical and bedside training that prepares aspiring caregivers to deliver high-trust care with BDC in Nigeria and carry globally relevant skills abroad.",
+      "Hands-on clinical and bedside training that prepares aspiring caregivers to deliver high-trust care with BDHS in Nigeria and carry globally relevant skills abroad.",
     ctaLabel: "Inquire About Caregiver Training",
     inquiryTarget: "training",
     icon: "training",
     image: {
       src: "/images/service-caregiver-training.jpg",
-      alt: "Senior clinical instructor demonstrating bedside care skills to BDC caregiver trainees",
+      alt: "Senior clinical instructor demonstrating bedside care skills to BDHS caregiver trainees",
     },
     items: [
       {
-        title: "Practical Clinical & Bedside Training",
+        title: "BDHS-Guided Bedside & Care Training",
         description:
-          "Hands-on instruction in patient monitoring, hygiene care, safe mobility/repositioning, feeding support, dementia care, and family reporting.",
+          "Hands-on instruction led by BDHS in patient monitoring, hygiene care, safe mobility/repositioning, feeding support, dementia care, and family reporting.",
       },
       {
-        title: "Work With BDC",
+        title: "Work With BDHS",
         description:
-          "Opportunities for trained caregivers to join BDC's active care team serving hospitals and homes across Nigeria.",
+          "Opportunities for trained caregivers to join BDHS's active care team serving hospitals and homes across Nigeria.",
       },
       {
         title: "Internationally Portable Healthcare Skills",
@@ -171,7 +171,7 @@ export const trustPillars: readonly TrustPillar[] = [
     id: "professionally-trained",
     title: "Professionally Trained Caregivers",
     description:
-      "Every caregiver completes practical instruction in clinical bedside support, safe patient handling, and empathetic communication.",
+      "Every caregiver completes BDHS-guided practical training in bedside support, safe patient handling, and empathetic communication, backed by BDHS's professional healthcare oversight.",
     icon: "trained",
   },
   {

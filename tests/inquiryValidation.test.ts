@@ -32,14 +32,35 @@ describe("validateCareInquiry", () => {
 });
 
 describe("validateTrainingInquiry", () => {
-  it("accepts complete training application input", () => {
+  it("accepts starting-fresh applicants without an experience role", () => {
     const errors = validateTrainingInquiry({
+      fullName: "Chinedu Eze",
+      cityState: "Enugu, Enugu State",
+      hasExperience: "No",
+      primaryGoal: "Work with BDHS",
+    });
+    assert.equal(hasValidationErrors(errors), false);
+  });
+
+  it("requires experienceRole when hasExperience is Yes", () => {
+    const missingRoleErrors = validateTrainingInquiry({
       fullName: "Kelechi Nwosu",
       cityState: "Owerri, Imo State",
       hasExperience: "Yes",
+      experienceRole: "",
       primaryGoal: "International Skill Readiness",
     });
-    assert.equal(hasValidationErrors(errors), false);
+    assert.equal(hasValidationErrors(missingRoleErrors), true);
+    assert.ok(missingRoleErrors.experienceRole);
+
+    const validErrors = validateTrainingInquiry({
+      fullName: "Kelechi Nwosu",
+      cityState: "Owerri, Imo State",
+      hasExperience: "Yes",
+      experienceRole: "Qualified Nurse",
+      primaryGoal: "International Skill Readiness",
+    });
+    assert.equal(hasValidationErrors(validErrors), false);
   });
 
   it("flags missing fullName and cityState", () => {
@@ -47,7 +68,7 @@ describe("validateTrainingInquiry", () => {
       fullName: "",
       cityState: "  ",
       hasExperience: "No",
-      primaryGoal: "Work with BDC",
+      primaryGoal: "Work with BDHS",
     });
     assert.equal(hasValidationErrors(errors), true);
     assert.ok(errors.fullName);

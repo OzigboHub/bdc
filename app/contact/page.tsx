@@ -52,7 +52,7 @@ export default function ContactPage() {
                 </div>
                 <a
                   href={buildWhatsAppUrl(
-                    "Hello BDC, I would like to speak with your 24/7 care desk.",
+                    "Hello BDHS, I would like to speak with your 24/7 care desk.",
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -103,7 +103,7 @@ export default function ContactPage() {
                 <div className="mt-5 flex flex-wrap items-center gap-2">
                   <a
                     href={buildMailtoUrl(
-                      "BDC Care or Training Inquiry",
+                      "BDHS Care or Training Inquiry",
                       "Hello Bulah Diaspora Healthcare Services Team,",
                     )}
                     className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-gold-500/55 bg-surface-white px-4 py-2.5 text-sm font-semibold text-navy-900 transition-colors hover:border-gold-600 hover:bg-surface-cream"

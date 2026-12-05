@@ -11,10 +11,10 @@ export function WhyChooseUs() {
           <div className="flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
-                Why Choose BDC
+                Why Choose BDHS
               </p>
               <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl">
-                Why Families Choose BDC
+                Why Families Choose BDHS
               </h2>
             </div>
             <Link

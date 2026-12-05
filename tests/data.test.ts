@@ -16,6 +16,7 @@ import {
   caregiverCommitments,
   howItWorksSteps,
 } from "@/data/about";
+import { hospitalEquipmentCategories } from "@/data/equipment";
 
 describe("servicePillars & trustPillars", () => {
   it("defines all four PRD service pillars with exact titles and CTAs", () => {
@@ -71,7 +72,7 @@ describe("servicePillars & trustPillars", () => {
     assert.equal(getServicePillarById("unknown-service"), undefined);
   });
 
-  it("defines all five 'Why Choose BDC' trust pillars", () => {
+  it("defines all five 'Why Choose BDHS' trust pillars", () => {
     assert.equal(trustPillars.length, 5);
     assert.deepEqual(
       trustPillars.map((t) => t.title),
@@ -98,10 +99,12 @@ describe("reviews data", () => {
 });
 
 describe("about data", () => {
-  it("defines story, caregiver commitments, and 3-step How It Works", () => {
+  it("defines story, client-facing BDHS commitments, and 3-step How It Works", () => {
     assert.equal(aboutStory.tagline, "Caring beyond Borders");
     assert.ok(aboutStory.paragraphs.length >= 2);
     assert.equal(caregiverCommitments.length, 3);
+    assert.ok(caregiverCommitments[0].title.includes("BDHS"));
+    assert.ok(caregiverCommitments[0].description.includes("BDHS"));
     assert.equal(howItWorksSteps.length, 3);
     assert.deepEqual(
       howItWorksSteps.map((s) => s.title),
@@ -111,5 +114,17 @@ describe("about data", () => {
         "Care Deployment or Training Onboarding",
       ],
     );
+  });
+});
+
+describe("hospitalEquipmentCategories", () => {
+  it("defines 4 hospital equipment categories with titles, summaries, and items", () => {
+    assert.equal(hospitalEquipmentCategories.length, 4);
+    for (const category of hospitalEquipmentCategories) {
+      assert.ok(category.id.trim().length > 0);
+      assert.ok(category.title.trim().length > 0);
+      assert.ok(category.summary.trim().length > 10);
+      assert.ok(category.items.length >= 3);
+    }
   });
 });

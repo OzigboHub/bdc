@@ -23,7 +23,7 @@ export function Hero() {
           <div className="animate-fade-up animate-delay-300 mt-6 hidden items-center justify-center gap-3 sm:flex sm:flex-row">
             <a
               href={buildWhatsAppUrl(
-                "Hello BDC, I would like to book professional care for a loved one in Nigeria.",
+                "Hello BDHS, I would like to book professional care for a loved one in Nigeria.",
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -47,7 +47,7 @@ export function Hero() {
           <div className="group relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-gold-500/25 bg-surface-cream shadow-md sm:aspect-[21/9] sm:rounded-3xl">
             <Image
               src="/images/hero-care.jpg"
-              alt="BDC caregiver providing empathetic bedside support to an elderly loved one in Nigeria"
+              alt="BDHS caregiver providing empathetic bedside support to an elderly loved one in Nigeria"
               fill
               priority
               sizes="(min-width: 1024px) 1024px, 100vw"

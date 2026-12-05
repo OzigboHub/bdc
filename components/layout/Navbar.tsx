@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/Icons";
 
 const WHATSAPP_NAV_MESSAGE =
-  "Hello BDC, I would like to speak with your care coordination team.";
+  "Hello BDHS, I would like to speak with your care coordination team.";
 
 export function Navbar() {
   const pathname = usePathname();

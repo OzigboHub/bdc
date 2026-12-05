@@ -4,6 +4,7 @@ import { Hero } from "@/components/sections/Hero";
 import { ServicePillars } from "@/components/sections/ServicePillars";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { DiasporaAndTrainingBanner } from "@/components/sections/DiasporaAndTrainingBanner";
+import { HospitalEquipmentBanner } from "@/components/sections/HospitalEquipmentBanner";
 import { TestimonialGrid } from "@/components/sections/TestimonialGrid";
 import { ArrowRightIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
@@ -17,6 +18,7 @@ export default function HomePage() {
       <ServicePillars />
       <WhyChooseUs />
       <DiasporaAndTrainingBanner />
+      <HospitalEquipmentBanner />
 
       <section className="border-t border-navy-900/10 bg-surface-subtle py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

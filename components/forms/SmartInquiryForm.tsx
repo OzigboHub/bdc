@@ -7,8 +7,10 @@ import {
   buildMailtoUrl,
   buildTrainingInquiryMessage,
   buildWhatsAppUrl,
+  TRAINING_EXPERIENCE_ROLES,
   type CareInquiryPayload,
   type CareServiceOption,
+  type TrainingExperienceRoleOption,
   type TrainingGoalOption,
   type TrainingInquiryPayload,
 } from "@/lib/contactLinks";
@@ -27,10 +29,11 @@ const CARE_SERVICES: readonly CareServiceOption[] = [
   "Hospital Bedside Care",
   "Home Care",
   "Elder Care",
+  "Hospital Equipment",
 ];
 
 const TRAINING_GOALS: readonly TrainingGoalOption[] = [
-  "Work with BDC",
+  "Work with BDHS",
   "International Skill Readiness",
   "Both",
 ];
@@ -172,6 +175,7 @@ function SmartInquiryFormContent({
     fullName: "",
     cityState: "",
     hasExperience: "No",
+    experienceRole: "",
     primaryGoal: "Both",
   });
 
@@ -210,7 +214,7 @@ function SmartInquiryFormContent({
       }
       dispatchInquiryMessage(
         channel,
-        `BDC Care Booking: ${careForm.serviceNeeded}`,
+        `BDHS Care Booking: ${careForm.serviceNeeded}`,
         buildCareInquiryMessage(careForm),
       );
       return;
@@ -223,7 +227,7 @@ function SmartInquiryFormContent({
     }
     dispatchInquiryMessage(
       channel,
-      "BDC Caregiver Training Application",
+      "BDHS Caregiver Training Application",
       buildTrainingInquiryMessage(trainingForm),
     );
   }
@@ -417,12 +421,21 @@ function SmartInquiryFormContent({
               <select
                 id="training-experience"
                 value={trainingForm.hasExperience}
-                onChange={(e) =>
+                onChange={(e) => {
+                  const nextValue = e.target.value as "Yes" | "No";
                   setTrainingForm({
                     ...trainingForm,
-                    hasExperience: e.target.value as "Yes" | "No",
-                  })
-                }
+                    hasExperience: nextValue,
+                    experienceRole:
+                      nextValue === "No" ? "" : trainingForm.experienceRole,
+                  });
+                  if (nextValue === "No" && trainingErrors.experienceRole) {
+                    setTrainingErrors({
+                      ...trainingErrors,
+                      experienceRole: undefined,
+                    });
+                  }
+                }}
                 className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
               >
                 <option value="No">No — Starting fresh</option>
@@ -431,6 +444,58 @@ function SmartInquiryFormContent({
                 </option>
               </select>
             </div>
+
+            {trainingForm.hasExperience === "Yes" && (
+              <div>
+                <label
+                  htmlFor="training-experience-role"
+                  className="block text-sm font-semibold text-navy-900"
+                >
+                  Healthcare Role / Background
+                </label>
+                <select
+                  id="training-experience-role"
+                  value={trainingForm.experienceRole ?? ""}
+                  onChange={(e) => {
+                    setTrainingForm({
+                      ...trainingForm,
+                      experienceRole: e.target.value as
+                        | TrainingExperienceRoleOption
+                        | "",
+                    });
+                    if (trainingErrors.experienceRole) {
+                      setTrainingErrors({
+                        ...trainingErrors,
+                        experienceRole: undefined,
+                      });
+                    }
+                  }}
+                  aria-invalid={Boolean(trainingErrors.experienceRole)}
+                  aria-describedby={
+                    trainingErrors.experienceRole
+                      ? "training-experience-role-error"
+                      : undefined
+                  }
+                  className="mt-1.5 w-full rounded-xl border border-navy-900/20 bg-surface-white px-4 py-3 text-sm text-navy-900 focus:border-navy-900 focus:outline-none"
+                >
+                  <option value="">Select your role or background</option>
+                  {TRAINING_EXPERIENCE_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
+                </select>
+                {trainingErrors.experienceRole && (
+                  <p
+                    id="training-experience-role-error"
+                    role="alert"
+                    className="mt-1 text-xs font-medium text-red-700"
+                  >
+                    {trainingErrors.experienceRole}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div>
               <label

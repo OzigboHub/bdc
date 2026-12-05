@@ -1,3 +1,4 @@
+import type { EquipmentIconName } from "@/data/equipment";
 import type { ServiceIconName, TrustIconName } from "@/data/services";
 
 interface IconProps {
@@ -316,5 +317,83 @@ export function TrustIcon({
       );
     case "coverage":
       return <GlobeIcon className={className} />;
+  }
+}
+
+export function EquipmentIcon({
+  name,
+  className = "h-6 w-6",
+}: {
+  name: EquipmentIconName;
+  className?: string;
+}) {
+  switch (name) {
+    case "bed":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M2 8v10M22 11v7M2 15h20" />
+          <path d="M6 15v-3a2 2 0 0 1 2-2h11a3 3 0 0 1 3 3v2" />
+          <circle cx="6.5" cy="9.5" r="1.5" />
+        </svg>
+      );
+    case "mobility":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <circle cx="9.5" cy="17.5" r="3.5" />
+          <circle cx="14" cy="4.5" r="1.5" />
+          <path d="M13 9h4l2 7h2M9.5 14v-3.5a1.5 1.5 0 0 1 1.5-1.5h2" />
+        </svg>
+      );
+    case "monitor":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <rect width="18" height="14" x="3" y="3" rx="2" />
+          <path d="M7 10h2.5l1.5-3 2 6 1.5-3H17M8 21h8M12 17v4" />
+        </svg>
+      );
+    case "supplies":
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={className}
+          aria-hidden="true"
+        >
+          <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <rect width="18" height="14" x="3" y="6" rx="2" />
+          <path d="M12 10v6M9 13h6" />
+        </svg>
+      );
   }
 }

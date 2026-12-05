@@ -3,12 +3,22 @@ import { siteConfig } from "@/data/siteConfig";
 export type CareServiceOption =
   | "Hospital Bedside Care"
   | "Home Care"
-  | "Elder Care";
+  | "Elder Care"
+  | "Hospital Equipment";
 
 export type TrainingGoalOption =
-  | "Work with BDC"
+  | "Work with BDHS"
   | "International Skill Readiness"
   | "Both";
+
+export const TRAINING_EXPERIENCE_ROLES = [
+  "Auxiliary Nurse",
+  "Qualified Nurse",
+  "Caregiver (experience without formal training)",
+] as const;
+
+export type TrainingExperienceRoleOption =
+  (typeof TRAINING_EXPERIENCE_ROLES)[number];
 
 export interface CareInquiryPayload {
   name: string;
@@ -21,6 +31,7 @@ export interface TrainingInquiryPayload {
   fullName: string;
   cityState: string;
   hasExperience: "Yes" | "No";
+  experienceRole?: TrainingExperienceRoleOption | "";
   primaryGoal: TrainingGoalOption;
 }
 
@@ -53,7 +64,7 @@ export function buildServiceWhatsAppUrl(serviceTitle: string): string {
 }
 
 export function buildServiceMailtoUrl(serviceTitle: string): string {
-  const subject = `BDC Service Inquiry: ${serviceTitle}`;
+  const subject = `BDHS Service Inquiry: ${serviceTitle}`;
   const body = [
     `Hello ${siteConfig.brandName} Team,`,
     "",
@@ -82,16 +93,28 @@ export function buildCareInquiryMessage(payload: CareInquiryPayload): string {
 export function buildTrainingInquiryMessage(
   payload: TrainingInquiryPayload,
 ): string {
-  return [
+  const experienceSummary =
+    payload.hasExperience === "No" ? "No — Starting fresh" : "Yes";
+
+  const lines = [
     `Hello ${siteConfig.shortName} Team — Apply for Caregiver Training`,
     "",
     `Full Name: ${payload.fullName.trim()}`,
     `City / State in Nigeria: ${payload.cityState.trim()}`,
-    `Prior Healthcare Experience: ${payload.hasExperience}`,
+    `Prior Healthcare Experience: ${experienceSummary}`,
+  ];
+
+  if (payload.hasExperience === "Yes" && payload.experienceRole?.trim()) {
+    lines.push(`Role / Background: ${payload.experienceRole.trim()}`);
+  }
+
+  lines.push(
     `Primary Goal: ${payload.primaryGoal}`,
     "",
     "Please share upcoming training cohort details and enrollment steps.",
-  ].join("\n");
+  );
+
+  return lines.join("\n");
 }
 
 export function buildReviewSubmissionWhatsAppUrl(): string {
@@ -108,7 +131,7 @@ export function buildReviewSubmissionWhatsAppUrl(): string {
 }
 
 export function buildReviewSubmissionMailtoUrl(): string {
-  const subject = "BDC Customer / Trainee Review Submission";
+  const subject = "BDHS Customer / Trainee Review Submission";
   const body = [
     `Hello ${siteConfig.brandName} Team,`,
     "",

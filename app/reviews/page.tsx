@@ -11,7 +11,7 @@ import { Reveal } from "@/components/ui/Reveal";
 export const metadata: Metadata = {
   title: "Customer & Trainee Reviews",
   description:
-    "Read experiences from diaspora families, local hospital and home care clients, and BDC caregiver trainees.",
+    "Read experiences from diaspora families, local hospital and home care clients, and BDHS caregiver trainees.",
 };
 
 export default function ReviewsPage() {
@@ -43,7 +43,7 @@ export default function ReviewsPage() {
                   Share Your Experience
                 </h2>
                 <p className="mt-1 text-sm text-navy-900/75 sm:text-base">
-                  Booked care or trained with BDC? Send your review directly.
+                  Booked care or trained with BDHS? Send your review directly.
                 </p>
               </div>
 

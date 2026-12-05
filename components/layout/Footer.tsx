@@ -35,7 +35,7 @@ export function Footer() {
 
           <div>
             <h2 className="text-xs font-semibold uppercase tracking-wider text-gold-500">
-              Explore BDC
+              Explore BDHS
             </h2>
             <ul className="mt-4 space-y-2.5">
               {siteConfig.navLinks.map((item) => (
@@ -68,7 +68,7 @@ export function Footer() {
               <li>
                 <a
                   href={buildWhatsAppUrl(
-                    "Hello BDC, I would like to inquire about care or training.",
+                    "Hello BDHS, I would like to inquire about care or training.",
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -81,7 +81,7 @@ export function Footer() {
               <li>
                 <a
                   href={buildMailtoUrl(
-                    "BDC Inquiry",
+                    "BDHS Inquiry",
                     "Hello Bulah Diaspora Healthcare Services Team,",
                   )}
                   className="inline-flex items-center gap-2.5 break-all text-white/85 transition-colors hover:text-gold-500"
