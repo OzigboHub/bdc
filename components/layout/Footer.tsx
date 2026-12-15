@@ -31,6 +31,9 @@ export function Footer() {
             <p className="mt-3 text-sm text-white/75">
               {siteConfig.coverageNote}
             </p>
+            <p className="mt-1.5 text-xs text-white/65">
+              {siteConfig.registrationNote}
+            </p>
           </div>
 
           <div>

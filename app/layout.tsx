@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.shortName} Healthcare`,
   },
   description:
-    "Empathetic, 24/7 hospital bedside care, home care, elder care, and professional caregiver training across Nigeria for diaspora and local families.",
+    "CAC-registered in Nigeria alongside Canadian parent company Bola Healthcare Services Inc.: 24/7 hospital bedside, home, and elder care, Canadian-standard caregiver training, and medical equipment sales and community donations.",
   keywords: [
     "hospital bedside care Nigeria",
     "diaspora healthcare Nigeria",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${siteConfig.brandName} — ${siteConfig.tagline}`,
     description:
-      "24/7 hospital bedside, home, and elder care across Nigeria—delivered by caregivers professionally trained to global standards.",
+      "24/7 hospital bedside, home, and elder care across Nigeria, Canadian-standard caregiver training, and medical equipment sales and donations.",
     type: "website",
     locale: "en_NG",
     siteName: siteConfig.brandName,

@@ -20,6 +20,22 @@ export const TRAINING_EXPERIENCE_ROLES = [
 export type TrainingExperienceRoleOption =
   (typeof TRAINING_EXPERIENCE_ROLES)[number];
 
+export const TESTIMONIAL_ROLES = [
+  "Past Caregiver Trainee",
+  "Diaspora Family",
+  "Hospital / Home Care Family",
+] as const;
+
+export type TestimonialRoleOption = (typeof TESTIMONIAL_ROLES)[number];
+
+export interface TestimonialSubmissionPayload {
+  name: string;
+  role: TestimonialRoleOption;
+  location: string;
+  cohortOrService?: string;
+  testimonial: string;
+}
+
 export interface CareInquiryPayload {
   name: string;
   callerLocation: string;
@@ -143,4 +159,30 @@ export function buildReviewSubmissionMailtoUrl(): string {
     "Review:",
   ].join("\n");
   return buildMailtoUrl(subject, body);
+}
+
+export function buildTestimonialSubmissionMessage(
+  payload: TestimonialSubmissionPayload,
+): string {
+  const lines = [
+    `Hello ${siteConfig.shortName} Team — Testimonial Submission`,
+    "",
+    `Full Name: ${payload.name.trim()}`,
+    `Role: ${payload.role}`,
+    `City / Country: ${payload.location.trim()}`,
+  ];
+
+  if (payload.cohortOrService?.trim()) {
+    lines.push(`Training Cohort or Service: ${payload.cohortOrService.trim()}`);
+  }
+
+  lines.push(
+    "",
+    "Testimonial:",
+    payload.testimonial.trim(),
+    "",
+    "Shared for review and publication on the BDHS website.",
+  );
+
+  return lines.join("\n");
 }

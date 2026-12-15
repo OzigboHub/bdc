@@ -2,6 +2,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   validateCareInquiry,
+  validateTestimonialSubmission,
   validateTrainingInquiry,
   hasValidationErrors,
 } from "@/lib/inquiryValidation";
@@ -73,6 +74,32 @@ describe("validateTrainingInquiry", () => {
     assert.equal(hasValidationErrors(errors), true);
     assert.ok(errors.fullName);
     assert.ok(errors.cityState);
+  });
+});
+
+describe("validateTestimonialSubmission", () => {
+  it("accepts complete testimonial input", () => {
+    const errors = validateTestimonialSubmission({
+      name: "Samuel K.",
+      role: "Past Caregiver Trainee",
+      location: "Port Harcourt, Nigeria",
+      cohortOrService: "Caregiver Training",
+      testimonial: "Practical training backed by strong instructors.",
+    });
+    assert.equal(hasValidationErrors(errors), false);
+  });
+
+  it("flags blank name, location, and testimonial", () => {
+    const errors = validateTestimonialSubmission({
+      name: " ",
+      role: "Past Caregiver Trainee",
+      location: "",
+      testimonial: "  ",
+    });
+    assert.equal(hasValidationErrors(errors), true);
+    assert.ok(errors.name);
+    assert.ok(errors.location);
+    assert.ok(errors.testimonial);
   });
 });
 

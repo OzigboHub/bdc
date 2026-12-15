@@ -14,9 +14,9 @@ export const aboutStory = {
   headline: "Bridging Distance With Trusted, Professional Care",
   tagline: "Caring beyond Borders",
   paragraphs: [
-    "Bulah Diaspora Healthcare Services (BDHS) was founded to answer one deeply personal question for families everywhere: how do you ensure a hospitalized or aging loved one in Nigeria receives dignified, attentive, around-the-clock care when distance or daily commitments keep you away?",
-    "Whether you are coordinating care from the UK, US, Canada, or Europe, or managing a family admission locally in Nigeria, BDHS bridges the gap with vetted, trained caregivers, structured family reporting, and compassionate bedside and home support backed by BDHS's professional healthcare guidance.",
-    "At the same time, we believe raising care standards across Nigeria starts with investing in caregivers themselves—equipping dedicated individuals with hands-on training to serve with BDHS locally and carry internationally respected caregiving skills beyond borders.",
+    "Bulah Diaspora Healthcare Services (BDHS) is a CAC-registered healthcare services provider based in Nigeria, operating alongside its Canadian parent company, Bola Healthcare Services Inc., which delivers Canadian-standard caregiver training.",
+    "Whether you are in the diaspora arranging reliable care for an aging or hospitalized loved one back home, or a family seeking trusted support directly within Nigeria, BDHS provides personal care assistance, companionship, hospital bedside care, elderly care, home support, and medical equipment sales—including community and rural donations.",
+    "Because every family and clinical situation is unique, BDHS tailors care arrangements individually rather than using one-size-fits-all schedules. Contact our team directly to discuss daily care or live-in care options and receive a personalized quote.",
   ],
 } as const;
 
@@ -49,9 +49,9 @@ export const howItWorksSteps: readonly ProcessStep[] = [
   {
     stepNumber: "02",
     title: "Needs Assessment",
-    subtitle: "Care Plan or Training Enrollment",
+    subtitle: "Tailored Plan & Quote",
     description:
-      "For families, we review the patient's hospital or home location, medical context, and shift needs. For applicants, we assess prior experience and cohort goals.",
+      "For families, we review care needs, Daily Care or Live-In Care preferences, and provide a tailored quote directly. For training applicants, we review prior background and cohort goals.",
   },
   {
     stepNumber: "03",

@@ -215,6 +215,22 @@ async function ServiceDetailContent({
                 </li>
               ))}
             </ul>
+
+            {pillar.inquiryTarget === "care" && (
+              <div className="mt-6 flex flex-col justify-between gap-3 rounded-2xl border border-gold-500/30 bg-surface-white p-5 sm:flex-row sm:items-center">
+                <p className="text-sm text-navy-900/80">
+                  Available as <strong className="font-semibold text-navy-900">Daily Care</strong> or{" "}
+                  <strong className="font-semibold text-navy-900">Live-In Care</strong>. Contact BDHS directly for full care details, shift arrangements, and personalized quotes.
+                </p>
+                <Link
+                  href={contactHref}
+                  className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
+                >
+                  <span>Request quote</span>
+                  <ArrowRightIcon className="h-4 w-4 text-gold-600" />
+                </Link>
+              </div>
+            )}
           </Reveal>
         </div>
       </section>

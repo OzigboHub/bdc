@@ -29,8 +29,8 @@ export default function EquipmentPage() {
             Hospital &amp; Home Care Equipment
           </h1>
           <p className="animate-fade-up animate-delay-200 mx-auto mt-3 hidden max-w-xl text-base text-navy-900/75 sm:block sm:text-lg">
-            Quality medical beds, mobility aids, and recovery supplies — with
-            guidance from BDHS.
+            Medical equipment sales and community or rural donations across
+            Nigeria — with guidance from BDHS.
           </p>
         </div>
       </section>
@@ -87,6 +87,24 @@ export default function EquipmentPage() {
               </Reveal>
             ))}
           </div>
+
+          <Reveal delayMs={120}>
+            <div className="mt-8 rounded-2xl border border-gold-500/30 bg-surface-cream/60 p-6 sm:p-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                Sales &amp; Impact
+              </p>
+              <h2 className="mt-1 font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
+                Equipment Sales &amp; Community / Rural Donations
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-navy-900/75 sm:text-base">
+                Alongside direct medical equipment sales for homes and care
+                facilities, BDHS partners with families, sponsors, and
+                organizations to support community and rural hospital equipment
+                donations across Nigeria. Contact our team directly for quotes
+                or donation inquiries.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 

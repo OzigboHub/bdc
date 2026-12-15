@@ -62,28 +62,6 @@ export const reviews: readonly Review[] = [
     highlight: "Dementia & Respite Care",
     featured: false,
   },
-  {
-    id: "rev-trainee-lagos",
-    author: "Grace I.",
-    role: "BDHS Trained Caregiver",
-    location: "Lagos, Nigeria",
-    category: "trainees",
-    quote:
-      "The practical bedside training transformed how I approach patient monitoring, hygiene care, and shift reporting. Joining BDHS's active care team gave me real hospital experience and confidence grounded in global care standards.",
-    highlight: "Practical Clinical Training",
-    featured: false,
-  },
-  {
-    id: "rev-trainee-global",
-    author: "Samuel K.",
-    role: "Caregiver Training Graduate",
-    location: "Port Harcourt -> Birmingham, UK",
-    category: "trainees",
-    quote:
-      "BDHS taught us more than theory—we practiced bed repositioning, dementia support, and professional reporting hands-on. Those exact competencies prepared me seamlessly when I relocated and started caregiving work abroad.",
-    highlight: "Internationally Portable Skills",
-    featured: false,
-  },
 ] as const;
 
 export function getFeaturedReviews(): readonly Review[] {

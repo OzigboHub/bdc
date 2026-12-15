@@ -6,10 +6,13 @@ export interface NavItem {
 export const siteConfig = {
   brandName: "Bulah Diaspora Healthcare Services",
   legalName: "Bulah Diaspora Care Ltd.",
+  parentCompany: "Bola Healthcare Services Inc.",
   shortName: "BDHS",
   tagline: "Caring beyond Borders",
   footerTagline: "Empathetic Care. Professional Support. Peace of Mind.",
   coverageNote: "Serving hospitals and homes across Nigeria",
+  registrationNote:
+    "CAC-registered in Nigeria • Affiliate of Bola Healthcare Services Inc. (Canada)",
   phoneDisplay: "0802 749 6415",
   phoneE164: "+2348027496415",
   whatsappNumber: "2348027496415",

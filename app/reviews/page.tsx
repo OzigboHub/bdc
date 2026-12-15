@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { reviews } from "@/data/reviews";
-import {
-  buildReviewSubmissionMailtoUrl,
-  buildReviewSubmissionWhatsAppUrl,
-} from "@/lib/contactLinks";
+import { buildReviewSubmissionWhatsAppUrl } from "@/lib/contactLinks";
 import { ReviewsShowcase } from "@/components/sections/ReviewsShowcase";
-import { MailIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
@@ -48,6 +46,13 @@ export default function ReviewsPage() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row sm:shrink-0">
+                <Link
+                  href="/reviews/submit"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-navy-800"
+                >
+                  <span>Open Review Form</span>
+                  <ArrowRightIcon className="h-4 w-4 text-gold-500" />
+                </Link>
                 <a
                   href={buildReviewSubmissionWhatsAppUrl()}
                   target="_blank"
@@ -56,13 +61,6 @@ export default function ReviewsPage() {
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>WhatsApp</span>
-                </a>
-                <a
-                  href={buildReviewSubmissionMailtoUrl()}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-gold-500/55 bg-surface-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:-translate-y-0.5 hover:border-gold-600 hover:bg-surface-cream"
-                >
-                  <MailIcon className="h-4 w-4 text-gold-600" />
-                  <span>Email</span>
                 </a>
               </div>
             </div>

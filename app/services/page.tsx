@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { caregiverCommitments } from "@/data/about";
-import { servicePillars } from "@/data/services";
+import { careArrangements, servicePillars } from "@/data/services";
 import { buildWhatsAppUrl } from "@/lib/contactLinks";
 import {
   ArrowRightIcon,
@@ -82,6 +82,51 @@ export default function ServicesPage() {
       <section className="border-t border-gold-500/20 bg-surface-cream py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
+                  Care Arrangements
+                </p>
+                <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl">
+                  Daily Care &amp; Live-In Care
+                </h2>
+              </div>
+              <Link
+                href="/contact?tab=care"
+                className="group inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 hover:text-gold-700"
+              >
+                <span>Request full details &amp; quote</span>
+                <ArrowRightIcon className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </Reveal>
+
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {careArrangements.map((arrangement, index) => (
+              <Reveal key={arrangement.id} delayMs={index * 70} className="flex">
+                <div className="flex w-full flex-col justify-between rounded-2xl border border-gold-500/25 bg-surface-white p-5 shadow-xs sm:p-6">
+                  <div>
+                    <h3 className="font-serif text-lg font-semibold text-navy-900 sm:text-xl">
+                      {arrangement.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-navy-900/75">
+                      {arrangement.summary}
+                    </p>
+                  </div>
+                  <p className="mt-4 text-xs font-medium text-gold-700">
+                    Contact BDHS directly for shift arrangements and personalized
+                    quotes.
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-gold-500/20 bg-surface-white py-10 sm:py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
             <div className="flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
@@ -104,8 +149,8 @@ export default function ServicesPage() {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {caregiverCommitments.map((commitment, index) => (
               <Reveal key={commitment.title} delayMs={index * 70} className="flex">
-                <div className="w-full rounded-2xl border border-gold-500/25 bg-surface-white p-5 shadow-xs">
-                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-cream text-gold-600 ring-1 ring-gold-500/25">
+                <div className="w-full rounded-2xl border border-gold-500/25 bg-surface-cream/60 p-5 shadow-xs">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-surface-white text-gold-600 ring-1 ring-gold-500/25">
                     <CheckIcon className="h-4 w-4" />
                   </span>
                   <h3 className="mt-3 text-base font-semibold text-navy-900 sm:text-lg">
@@ -121,10 +166,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-t border-gold-500/20 bg-surface-white py-10 sm:py-12">
+      <section className="border-t border-gold-500/20 bg-surface-cream py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-cream/60 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-white p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
                   Not sure which care plan fits?

@@ -81,10 +81,10 @@ export const servicePillars: readonly ServicePillar[] = [
     shortTitle: "Home Care Services",
     category: "Patient Care",
     teaser:
-      "Daily living support, medication reminders, and post-hospital recovery at home.",
+      "Personal care assistance, companionship, medication reminders, and recovery support at home.",
     exploreLabel: "Explore Home Care",
     summary:
-      "Compassionate in-home support tailored for post-hospitalization recovery and everyday comfort in a familiar family environment.",
+      "Compassionate in-home personal care assistance and companionship tailored for recovery and everyday comfort in a familiar family environment.",
     ctaLabel: "Request Home Care",
     inquiryTarget: "care",
     preselectService: "Home Care",
@@ -106,10 +106,10 @@ export const servicePillars: readonly ServicePillar[] = [
     shortTitle: "Elder Care Services",
     category: "Patient Care",
     teaser:
-      "Dignified dementia care, fall prevention, companionship, and family respite.",
+      "Dignified companionship, dementia support, fall prevention, and family respite.",
     exploreLabel: "Explore Elder Care",
     summary:
-      "Respectful, safety-first elder care designed to preserve dignity, cognitive engagement, and relief for family members near and far.",
+      "Respectful, safety-first elder care offering personal care assistance, steady companionship, cognitive engagement, and relief for families near and far.",
     ctaLabel: "Request Elder Care",
     inquiryTarget: "care",
     preselectService: "Elder Care",
@@ -131,10 +131,10 @@ export const servicePillars: readonly ServicePillar[] = [
     shortTitle: "Caregiver Training & Global Readiness",
     category: "Training & Workforce",
     teaser:
-      "Hands-on clinical training to work with BDHS or build portable skills abroad.",
+      "Canadian-standard caregiver training backed by Bola Healthcare Services Inc.",
     exploreLabel: "Explore Caregiver Training",
     summary:
-      "Hands-on clinical and bedside training that prepares aspiring caregivers to deliver high-trust care with BDHS in Nigeria and carry globally relevant skills abroad.",
+      "Hands-on, Canadian-standard training supported by our Canadian parent company, Bola Healthcare Services Inc., preparing aspiring caregivers to serve with BDHS in Nigeria or build globally portable skills.",
     ctaLabel: "Inquire About Caregiver Training",
     inquiryTarget: "training",
     icon: "training",
@@ -144,9 +144,9 @@ export const servicePillars: readonly ServicePillar[] = [
     },
     items: [
       {
-        title: "BDHS-Guided Bedside & Care Training",
+        title: "Canadian-Standard Bedside & Care Training",
         description:
-          "Hands-on instruction led by BDHS in patient monitoring, hygiene care, safe mobility/repositioning, feeding support, dementia care, and family reporting.",
+          "Hands-on instruction guided by BDHS and parent company Bola Healthcare Services Inc. covering patient monitoring, personal care assistance, safe mobility/repositioning, feeding support, and dementia care.",
       },
       {
         title: "Work With BDHS",
@@ -156,7 +156,7 @@ export const servicePillars: readonly ServicePillar[] = [
       {
         title: "Internationally Portable Healthcare Skills",
         description:
-          "Training structured to equip participants with practical competencies they can leverage when traveling or pursuing caregiving opportunities abroad.",
+          "Training structured to equip participants with Canadian-aligned competencies they can leverage locally or abroad.",
       },
     ],
   },
@@ -165,6 +165,27 @@ export const servicePillars: readonly ServicePillar[] = [
 export function getServicePillarById(id: string): ServicePillar | undefined {
   return servicePillars.find((pillar) => pillar.id === id);
 }
+
+export interface CareArrangement {
+  id: "daily-care" | "live-in-care";
+  title: string;
+  summary: string;
+}
+
+export const careArrangements: readonly CareArrangement[] = [
+  {
+    id: "daily-care",
+    title: "Daily Care",
+    summary:
+      "Scheduled daytime or shift-based caregiver visits for personal care assistance, companionship, hospital bedside support, and everyday home routines.",
+  },
+  {
+    id: "live-in-care",
+    title: "Live-In Care",
+    summary:
+      "Continuous, around-the-clock caregiver presence in the home for loved ones who need steady day-and-night support and family peace of mind.",
+  },
+] as const;
 
 export const trustPillars: readonly TrustPillar[] = [
   {

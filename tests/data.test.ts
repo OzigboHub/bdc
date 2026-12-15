@@ -1,6 +1,7 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
+  careArrangements,
   getServicePillarById,
   servicePillars,
   trustPillars,
@@ -85,23 +86,36 @@ describe("servicePillars & trustPillars", () => {
       ],
     );
   });
+  it("defines high-level Daily Care and Live-In Care arrangements", () => {
+    assert.deepEqual(
+      careArrangements.map((c) => c.title),
+      ["Daily Care", "Live-In Care"],
+    );
+    for (const arrangement of careArrangements) {
+      assert.ok(arrangement.summary.trim().length > 20);
+    }
+  });
 });
 
 describe("reviews data", () => {
-  it("provides 3 featured reviews and covers all 3 PRD categories", () => {
+  it("keeps authentic family reviews and excludes placeholder trainee copy", () => {
     assert.equal(getFeaturedReviews().length, 3);
     assert.equal(Object.keys(reviewCategoryLabels).length, 3);
     assert.ok(getReviewsByCategory("diaspora").length >= 1);
     assert.ok(getReviewsByCategory("hospital-home").length >= 1);
-    assert.ok(getReviewsByCategory("trainees").length >= 1);
-    assert.ok(reviews.length >= 6);
+    assert.equal(getReviewsByCategory("trainees").length, 0);
+    assert.equal(reviews.length, 4);
   });
 });
 
 describe("about data", () => {
-  it("defines story, client-facing BDHS commitments, and 3-step How It Works", () => {
+  it("defines CAC-registered BDHS story, parent company, commitments, and steps", () => {
     assert.equal(aboutStory.tagline, "Caring beyond Borders");
     assert.ok(aboutStory.paragraphs.length >= 2);
+    assert.ok(aboutStory.paragraphs[0].includes("CAC-registered"));
+    assert.ok(
+      aboutStory.paragraphs[0].includes("Bola Healthcare Services Inc."),
+    );
     assert.equal(caregiverCommitments.length, 3);
     assert.ok(caregiverCommitments[0].title.includes("BDHS"));
     assert.ok(caregiverCommitments[0].description.includes("BDHS"));

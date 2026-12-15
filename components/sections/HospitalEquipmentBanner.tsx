@@ -17,8 +17,9 @@ export function HospitalEquipmentBanner() {
                 Medical &amp; Home Care Equipment
               </h2>
               <p className="mt-2 text-sm text-navy-900/75 sm:text-base">
-                Supplying essential hospital beds, mobility aids, and patient
-                recovery equipment across Nigeria — with guidance from BDHS.
+                Medical equipment sales and community or rural donations across
+                Nigeria—from hospital beds to mobility aids—with guidance from
+                BDHS.
               </p>
 
               <div className="mt-4 hidden flex-wrap gap-2 sm:flex">

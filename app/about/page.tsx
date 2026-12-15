@@ -54,6 +54,9 @@ export default function AboutPage() {
             <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight text-navy-900 sm:text-3xl">
               Raising the Standard of Care
             </h2>
+            <p className="mt-3 inline-block rounded-full border border-gold-500/35 bg-surface-cream px-3.5 py-1 text-xs font-semibold text-navy-900">
+              {siteConfig.registrationNote}
+            </p>
             <div className="mt-4 space-y-4 text-sm leading-relaxed text-navy-900/80 sm:text-base">
               {aboutStory.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

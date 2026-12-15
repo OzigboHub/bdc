@@ -1,5 +1,6 @@
 import type {
   CareInquiryPayload,
+  TestimonialSubmissionPayload,
   TrainingInquiryPayload,
 } from "@/lib/contactLinks";
 
@@ -37,6 +38,24 @@ export function validateTrainingInquiry(
   }
   if (payload.hasExperience === "Yes" && !payload.experienceRole?.trim()) {
     errors.experienceRole = "Please select your healthcare role or background.";
+  }
+
+  return errors;
+}
+
+export function validateTestimonialSubmission(
+  payload: TestimonialSubmissionPayload,
+): ValidationErrors<keyof TestimonialSubmissionPayload> {
+  const errors: ValidationErrors<keyof TestimonialSubmissionPayload> = {};
+
+  if (!payload.name.trim()) {
+    errors.name = "Please enter your full name.";
+  }
+  if (!payload.location.trim()) {
+    errors.location = "Please enter your city and country.";
+  }
+  if (!payload.testimonial.trim()) {
+    errors.testimonial = "Please write your testimonial before submitting.";
   }
 
   return errors;

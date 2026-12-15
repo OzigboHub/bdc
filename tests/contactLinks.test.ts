@@ -9,6 +9,7 @@ import {
   buildServiceMailtoUrl,
   buildCareInquiryMessage,
   buildTrainingInquiryMessage,
+  buildTestimonialSubmissionMessage,
   buildReviewSubmissionWhatsAppUrl,
   buildReviewSubmissionMailtoUrl,
 } from "@/lib/contactLinks";
@@ -17,6 +18,7 @@ describe("siteConfig", () => {
   it("stores local display format and E.164 dialing formats per PRD", () => {
     assert.equal(siteConfig.brandName, "Bulah Diaspora Healthcare Services");
     assert.equal(siteConfig.legalName, "Bulah Diaspora Care Ltd.");
+    assert.equal(siteConfig.parentCompany, "Bola Healthcare Services Inc.");
     assert.equal(siteConfig.shortName, "BDHS");
     assert.equal(siteConfig.phoneDisplay, "0802 749 6415");
     assert.equal(siteConfig.phoneE164, "+2348027496415");
@@ -114,5 +116,21 @@ describe("contactLinks helpers", () => {
     const mail = buildReviewSubmissionMailtoUrl();
     assert.ok(mail.startsWith(`mailto:${siteConfig.email}?subject=`));
     assert.ok(decodeURIComponent(mail).includes("Review"));
+  });
+
+  it("formats past caregiver trainee testimonial submission message", () => {
+    const message = buildTestimonialSubmissionMessage({
+      name: "Grace I.",
+      role: "Past Caregiver Trainee",
+      location: "Lagos, Nigeria",
+      cohortOrService: "Cohort 3",
+      testimonial:
+        "Hands-on guidance with BDHS gave me strong bedside confidence.",
+    });
+    assert.ok(message.includes("Testimonial Submission"));
+    assert.ok(message.includes("Grace I."));
+    assert.ok(message.includes("Past Caregiver Trainee"));
+    assert.ok(message.includes("Cohort 3"));
+    assert.ok(message.includes("Hands-on guidance with BDHS"));
   });
 });
