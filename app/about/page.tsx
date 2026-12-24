@@ -4,6 +4,7 @@ import Link from "next/link";
 import { aboutStory, howItWorksSteps } from "@/data/about";
 import { siteConfig } from "@/data/siteConfig";
 import { buildWhatsAppUrl } from "@/lib/contactLinks";
+import { VisionAndMission } from "@/components/sections/VisionAndMission";
 import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -66,7 +67,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-y border-gold-500/20 bg-surface-cream py-10 sm:py-14">
+      <VisionAndMission surface="cream" />
+
+      <section className="border-b border-gold-500/20 bg-surface-white py-10 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <p className="text-xs font-semibold uppercase tracking-wider text-gold-700">
@@ -80,8 +83,8 @@ export default function AboutPage() {
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {howItWorksSteps.map((step, index) => (
               <Reveal key={step.stepNumber} delayMs={index * 70} className="flex">
-                <div className="w-full rounded-2xl border border-gold-500/25 bg-surface-white p-5 shadow-xs">
-                  <span className="inline-flex rounded-lg bg-surface-cream px-2.5 py-1 text-xs font-bold tracking-wider text-gold-700 ring-1 ring-gold-500/25">
+                <div className="w-full rounded-2xl border border-gold-500/25 bg-surface-cream/60 p-5 shadow-xs">
+                  <span className="inline-flex rounded-lg bg-surface-white px-2.5 py-1 text-xs font-bold tracking-wider text-gold-700 ring-1 ring-gold-500/25">
                     STEP {step.stepNumber}
                   </span>
                   <h3 className="mt-3 font-serif text-lg font-semibold text-navy-900 sm:text-xl">
@@ -100,10 +103,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="border-t border-gold-500/20 bg-surface-white py-10 sm:py-12">
+      <section className="bg-surface-cream py-10 sm:py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-cream/60 p-6 sm:flex-row sm:items-center sm:p-8">
+            <div className="flex flex-col justify-between gap-5 rounded-2xl border border-gold-500/35 bg-surface-white p-6 sm:flex-row sm:items-center sm:p-8">
               <div>
                 <h2 className="font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
                   Ready to Get Started?

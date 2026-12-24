@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getFeaturedReviews } from "@/data/reviews";
 import { Hero } from "@/components/sections/Hero";
+import { VisionAndMission } from "@/components/sections/VisionAndMission";
 import { ServicePillars } from "@/components/sections/ServicePillars";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { DiasporaAndTrainingBanner } from "@/components/sections/DiasporaAndTrainingBanner";
@@ -15,6 +16,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <VisionAndMission surface="cream" />
       <ServicePillars />
       <WhyChooseUs />
       <DiasporaAndTrainingBanner />

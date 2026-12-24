@@ -8,7 +8,10 @@ export function Hero() {
     <section className="overflow-hidden border-b border-gold-500/20 bg-gradient-to-b from-surface-cream via-surface-white to-surface-white">
       <div className="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="animate-fade-up font-serif text-sm italic text-gold-700">
+          <p className="animate-fade-up text-sm font-extrabold uppercase tracking-[0.14em] text-navy-900 sm:text-base">
+            {siteConfig.brandName}
+          </p>
+          <p className="animate-fade-up animate-delay-100 mt-1.5 font-serif text-sm italic text-gold-700">
             {siteConfig.tagline}
           </p>
 

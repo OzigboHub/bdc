@@ -10,6 +10,28 @@ export interface CaregiverCommitment {
   description: string;
 }
 
+export interface PurposeStatement {
+  id: "vision" | "mission";
+  label: string;
+  heading: string;
+  body: string;
+}
+
+export const visionAndMission: readonly PurposeStatement[] = [
+  {
+    id: "vision",
+    label: "Our Vision",
+    heading: "Dignified Care Beyond Borders",
+    body: "To set a trusted, Canadian-aligned standard for hospital bedside, home, and elder care across Nigeria—giving diaspora and local families complete peace of mind.",
+  },
+  {
+    id: "mission",
+    label: "Our Mission",
+    heading: "Compassionate Support & Trained Caregivers",
+    body: "To deliver dependable personal care, companionship, medical equipment access, and Canadian-standard caregiver training backed by Bola Healthcare Services Inc.",
+  },
+] as const;
+
 export const aboutStory = {
   headline: "Bridging Distance With Trusted, Professional Care",
   tagline: "Caring beyond Borders",

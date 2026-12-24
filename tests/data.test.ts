@@ -16,8 +16,12 @@ import {
   aboutStory,
   caregiverCommitments,
   howItWorksSteps,
+  visionAndMission,
 } from "@/data/about";
-import { hospitalEquipmentCategories } from "@/data/equipment";
+import {
+  clinicalSupplyGroups,
+  hospitalEquipmentCategories,
+} from "@/data/equipment";
 
 describe("servicePillars & trustPillars", () => {
   it("defines all four PRD service pillars with exact titles and CTAs", () => {
@@ -129,16 +133,39 @@ describe("about data", () => {
       ],
     );
   });
+
+  it("defines Vision and Mission statements", () => {
+    assert.equal(visionAndMission.length, 2);
+    assert.deepEqual(
+      visionAndMission.map((item) => item.id),
+      ["vision", "mission"],
+    );
+    for (const item of visionAndMission) {
+      assert.ok(item.label.trim().length > 0);
+      assert.ok(item.heading.trim().length > 0);
+      assert.ok(item.body.trim().length > 20);
+    }
+  });
 });
 
-describe("hospitalEquipmentCategories", () => {
-  it("defines 4 hospital equipment categories with titles, summaries, and items", () => {
-    assert.equal(hospitalEquipmentCategories.length, 4);
+describe("hospitalEquipmentCategories & clinicalSupplyGroups", () => {
+  it("defines 6 major equipment categories with studio images and 6 supply groups", () => {
+    assert.equal(hospitalEquipmentCategories.length, 6);
     for (const category of hospitalEquipmentCategories) {
       assert.ok(category.id.trim().length > 0);
       assert.ok(category.title.trim().length > 0);
       assert.ok(category.summary.trim().length > 10);
+      assert.ok(category.image.src.startsWith("/images/equipment-"));
+      assert.ok(category.image.alt.trim().length > 10);
       assert.ok(category.items.length >= 3);
+    }
+
+    assert.equal(clinicalSupplyGroups.length, 6);
+    for (const group of clinicalSupplyGroups) {
+      assert.ok(group.id.trim().length > 0);
+      assert.ok(group.title.trim().length > 0);
+      assert.ok(group.summary.trim().length > 10);
+      assert.ok(group.items.length >= 3);
     }
   });
 });
