@@ -134,7 +134,7 @@ export const servicePillars: readonly ServicePillar[] = [
       "Canadian-standard caregiver training backed by Bola Healthcare Services Inc.",
     exploreLabel: "Explore Caregiver Training",
     summary:
-      "Hands-on, Canadian-standard training supported by our Canadian parent company, Bola Healthcare Services Inc., preparing aspiring caregivers to serve with BDHS in Nigeria or build globally portable skills.",
+      "Hands-on, Canadian-standard training supported by our Canadian parent company, Bola Healthcare Services Inc. Our caregivers are trained by us and work under BDHS coordination; we also train individuals who go on to work elsewhere, where our role is training only.",
     ctaLabel: "Inquire About Caregiver Training",
     inquiryTarget: "training",
     icon: "training",
@@ -151,12 +151,12 @@ export const servicePillars: readonly ServicePillar[] = [
       {
         title: "Work With BDHS",
         description:
-          "Opportunities for trained caregivers to join BDHS's active care team serving hospitals and homes across Nigeria.",
+          "Caregivers who serve with BDHS are trained by us and work under BDHS coordination across hospitals and homes in Nigeria.",
       },
       {
         title: "Internationally Portable Healthcare Skills",
         description:
-          "Training structured to equip participants with Canadian-aligned competencies they can leverage locally or abroad.",
+          "Practical, Canadian-aligned training for individuals preparing to work elsewhere locally or abroad—for trainees who work outside BDHS, our role is training only.",
       },
     ],
   },

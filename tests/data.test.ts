@@ -123,6 +123,8 @@ describe("about data", () => {
     assert.equal(caregiverCommitments.length, 3);
     assert.ok(caregiverCommitments[0].title.includes("BDHS"));
     assert.ok(caregiverCommitments[0].description.includes("BDHS"));
+    assert.ok(caregiverCommitments[1].description.includes("BDHS coordination"));
+    assert.ok(caregiverCommitments[1].description.includes("training only"));
     assert.equal(howItWorksSteps.length, 3);
     assert.deepEqual(
       howItWorksSteps.map((s) => s.title),

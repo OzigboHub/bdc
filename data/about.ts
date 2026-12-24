@@ -51,7 +51,7 @@ export const caregiverCommitments: readonly CaregiverCommitment[] = [
   {
     title: "Supervised Bedside & Home Care",
     description:
-      "Vetted caregivers work side-by-side under BDHS coordination to deliver reliable day-to-day bedside, recovery, and elder support across Nigeria.",
+      "Our caregivers are trained by us and work under BDHS coordination. We also offer caregiver training to people who will work elsewhere; for them, our role is training only.",
   },
   {
     title: "Standards Trusted Beyond Borders",
