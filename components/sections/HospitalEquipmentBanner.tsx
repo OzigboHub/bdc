@@ -14,12 +14,11 @@ export function HospitalEquipmentBanner() {
                 Hospital Equipment
               </p>
               <h2 className="mt-1 font-serif text-xl font-semibold text-navy-900 sm:text-2xl">
-                Medical &amp; Home Care Equipment
+                Medical Equipment &amp; Clinical Supplies
               </h2>
               <p className="mt-2 text-sm text-navy-900/75 sm:text-base">
-                Medical equipment sales and community or rural donations across
-                Nigeria—from hospital beds to mobility aids—with guidance from
-                BDHS.
+                Hospital beds, wheelchairs, diagnostics, medical scopes, ward
+                consumables, and community or rural donations across Nigeria.
               </p>
 
               <div className="mt-4 hidden flex-wrap gap-2 sm:flex">
